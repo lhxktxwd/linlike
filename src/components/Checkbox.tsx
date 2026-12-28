@@ -44,6 +44,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   ) {
     const generatedId = useId();
     const inputId = id ?? generatedId;
+    const labelId = label ? `${inputId}-label` : undefined;
     const descriptionId = description ? `${inputId}-description` : undefined;
     const messageId = error ? `${inputId}-message` : undefined;
     const describedBy =
@@ -79,6 +80,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
               type="checkbox"
               checked={isChecked}
               disabled={disabled}
+              aria-labelledby={labelId}
               aria-invalid={isInvalid || undefined}
               aria-describedby={describedBy}
               className="peer absolute inset-0 z-10 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
@@ -120,7 +122,11 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           </span>
           {label || description ? (
             <span className="flex min-w-0 flex-col">
-              {label ? <span className="select-none">{label}</span> : null}
+              {label ? (
+                <span id={labelId} className="select-none">
+                  {label}
+                </span>
+              ) : null}
               {description ? (
                 <span id={descriptionId} className="text-mg-sm leading-4 text-mg-ink-muted">
                   {description}

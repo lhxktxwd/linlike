@@ -70,6 +70,11 @@ export const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
               <button
                 key={filter.id}
                 type="button"
+                aria-label={
+                  filter.count !== undefined
+                    ? `${filter.label} ${filter.count}`
+                    : filter.label
+                }
                 aria-pressed={active}
                 onClick={() => onFilterChange?.(filter.id)}
                 className={cn(
