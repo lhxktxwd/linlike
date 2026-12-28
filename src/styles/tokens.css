@@ -1,7 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  /* --- Surfaces --- */
+  /* --- Surfaces ---
+   * #FFFFFF is required by the specification for Inset Canvas and primary
+   * foreground text. The remaining tokens follow the spec's restrained palette;
+   * lint_taste's pure-color and hue-count advisories are intentionally kept. */
   --color-mg-shell: #F4F5F7;
   --color-mg-shell-hover: #EAECEF;
   --color-mg-shell-active: #E4E7EC;

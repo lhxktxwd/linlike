@@ -72,7 +72,7 @@ export const IconRail = forwardRef<HTMLElement, IconRailProps>(
         ref={ref}
         aria-label={ariaLabel}
         className={cn(
-          "flex w-rail shrink-0 flex-col items-center justify-between border-r border-mg-line pb-2.5 pt-2",
+          "flex w-rail shrink-0 flex-col items-center justify-between border-r border-mg-line pb-2.5 pr-0.5 pt-2",
           className,
         )}
         {...props}

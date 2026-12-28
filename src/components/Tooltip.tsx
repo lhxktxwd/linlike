@@ -17,7 +17,12 @@ import { Portal } from "../lib/Portal";
 import { Kbd } from "./Kbd";
 
 export interface TooltipProps {
+  /** Short description shown on hover/focus. Does not replace the trigger's accessible name. */
   content: ReactNode;
+  /**
+   * Trigger element. It must already have an accessible name (visible text or
+   * `aria-label`); the tooltip is only an additional description.
+   */
   children: ReactNode;
   shortcut?: string;
   delay?: number;
@@ -26,6 +31,11 @@ export interface TooltipProps {
   disabled?: boolean;
 }
 
+/**
+ * Attaches a tooltip description to a trigger while it is open. The tooltip
+ * content is supplementary and never supplies the trigger's accessible name:
+ * icon-only triggers must pass `aria-label` (or render visible text).
+ */
 export function Tooltip({
   content,
   children,

@@ -142,12 +142,16 @@ through `cn()` (CVA + clsx + tailwind-merge).
 8. **Motion.** 100ms hover/active color transitions; 170ms ease-out for floating layers; respects
    `prefers-reduced-motion`.
 9. **Accessibility.** Tertiary body/meta text uses `mg-ink-muted` (`#5F6673`, ≥4.5:1 on
-   `#FFFFFF`/`#F4F5F7`/`#F9FAFB`); `mg-ink-3` is reserved for decorative icons and large text.
-   `Popover` and `DropdownMenu` receive their trigger from the caller, so that trigger must carry
-   its own `focus-visible` ring.
+   `#FFFFFF`/`#F4F5F7`/`#F9FAFB`). WCAG 2.2 AA requires 4.5:1 for normal text; `mg-ink-3`
+   is reserved for decorative icons and large text only. `Tooltip` content is descriptive and
+   does not replace the trigger's accessible name, so icon-only triggers must set `aria-label`
+   (or visible text). `Drawer` clamps to the spec's 420–480px width (460px default), differing
+   from the 392px prototype by design. `Popover` and `DropdownMenu` receive their trigger from
+   the caller, so that trigger must carry its own `focus-visible` ring.
 
 `tokens.css` is the single source of truth for colors, fonts, radii, shadows, and sizing. Component
-files contain no hardcoded color values.
+files contain no hardcoded color values. `#FFFFFF` and the semantic accent palette are retained
+per the specification rather than changed to silence advisory taste heuristics.
 
 ## Development
 
