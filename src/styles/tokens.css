@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  /* --- Surfaces --- */
+  --color-mg-shell: #F4F5F7;
+  --color-mg-shell-hover: #EAECEF;
+  --color-mg-shell-active: #E4E7EC;
+  --color-mg-surface: #FFFFFF;
+  --color-mg-surface-subtle: #F9FAFB;
+
+  /* --- Ink / Text --- */
+  --color-mg-ink: #111318;
+  --color-mg-ink-2: #525866;
+  --color-mg-ink-3: #8B92A2;
+
+  /* --- Hairlines & Borders --- */
+  --color-mg-line: rgba(17, 19, 24, 0.08);
+  --color-mg-line-default: rgba(17, 19, 24, 0.14);
+  --color-mg-line-strong: rgba(17, 19, 24, 0.24);
+
+  /* --- Primary (Graphite Black) --- */
+  --color-mg-primary: #111318;
+  --color-mg-primary-hover: #252932;
+  --color-mg-primary-fg: #FFFFFF;
+
+  /* --- Focus & Micro Semantics --- */
+  --color-mg-focus: #2563EB;
+  --color-mg-ok: #0D9488;
+  --color-mg-warn: #D97706;
+  --color-mg-info: #4F46E5;
+  --color-mg-err: #E11D48;
+  --color-mg-err-bg: rgba(225, 29, 72, 0.05);
+
+  /* --- Typography --- */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* --- Radii --- */
+  --radius-control: 6px;
+  --radius-control-lg: 8px;
+  --radius-canvas: 10px;
+  --radius-float: 12px;
+  --radius-pill: 9999px;
+
+  /* --- Elevation / Shadows --- */
+  --shadow-mg-xs: 0 1px 2px rgba(17, 19, 24, 0.04);
+  --shadow-mg-pod: 0 18px 40px -12px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(17, 19, 24, 0.08);
+  --shadow-mg-drawer: -16px 0 40px -12px rgba(15, 23, 42, 0.12), -2px 0 8px rgba(15, 23, 42, 0.04);
+
+  /* --- Sizing --- */
+  --spacing-rail: 44px;
+  --spacing-sidebar: 200px;
+  --spacing-topbar: 44px;
+  --spacing-row: 38px;
+  --spacing-control: 30px;
+  --spacing-control-sm: 28px;
+
+  /* --- Extended semantic tokens derived from the specification --- */
+  --color-mg-overlay: rgba(17, 19, 24, 0.18);
+  --animate-mg-duration: 170ms;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-mg-ink);
+    background-color: var(--color-mg-shell);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    border-color: var(--color-mg-line);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@keyframes mg-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mg-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes mg-drawer-in {
+  from {
+    opacity: 0.98;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes mg-drawer-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0.98;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes mg-float-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mg-float-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+@utility mg-transition {
+  transition-property: background-color, color, border-color;
+  transition-duration: 100ms;
+  transition-timing-function: ease;
+}
+
+@utility mg-switch-thumb {
+  transition: transform 100ms ease;
+}
+
+.mg-overlay[data-state="open"] {
+  animation: mg-overlay-in 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mg-overlay[data-state="closed"] {
+  animation: mg-overlay-out 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mg-drawer-panel[data-state="open"] {
+  animation: mg-drawer-in 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mg-drawer-panel[data-state="closed"] {
+  animation: mg-drawer-out 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mg-float[data-state="open"] {
+  animation: mg-float-in 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mg-float[data-state="closed"] {
+  animation: mg-float-out 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-overlay,
+  .mg-drawer-panel,
+  .mg-float {
+    animation: none !important;
+  }
+
+  .mg-switch-thumb {
+    transition: none !important;
+  }
+}

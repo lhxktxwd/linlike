@@ -1,0 +1,32 @@
+@import "../src/styles/tokens.css";
+@source "../src/**/*.{ts,tsx}";
+@source "./**/*.{ts,tsx,html}";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--color-mg-shell);
+}
+
+body {
+  overflow: hidden;
+}
+
+.mg-scrollbar {
+  scrollbar-color: var(--color-mg-line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.mg-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.mg-scrollbar::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background-clip: content-box;
+  background-color: var(--color-mg-line-strong);
+}
