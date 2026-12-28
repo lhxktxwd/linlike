@@ -50,9 +50,9 @@ function Section({
   return (
     <section className="border-b border-mg-line px-5 py-5 last:border-b-0">
       <div className="mb-3">
-        <h2 className="text-[13px] font-semibold text-mg-ink">{title}</h2>
+        <h2 className="text-mg-base font-semibold text-mg-ink">{title}</h2>
         {description ? (
-          <p className="mt-0.5 text-[12px] leading-4 text-mg-ink-3">{description}</p>
+          <p className="mt-0.5 text-mg-sm leading-4 text-mg-ink-muted">{description}</p>
         ) : null}
       </div>
       {children}
@@ -144,7 +144,7 @@ export function ComponentsView() {
         >
           <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <label htmlFor="lab-name" className="mb-1 block text-[12px] font-medium text-mg-ink-2">
+              <label htmlFor="lab-name" className="mb-1 block text-mg-sm font-medium text-mg-ink-2">
                 Invalid input
               </label>
               <Input
@@ -157,7 +157,7 @@ export function ComponentsView() {
               />
             </div>
             <div>
-              <label htmlFor="lab-email" className="mb-1 block text-[12px] font-medium text-mg-ink-2">
+              <label htmlFor="lab-email" className="mb-1 block text-mg-sm font-medium text-mg-ink-2">
                 Live validation
               </label>
               <Input
@@ -177,7 +177,7 @@ export function ComponentsView() {
               />
             </div>
             <div>
-              <label htmlFor="lab-select" className="mb-1 block text-[12px] font-medium text-mg-ink-2">
+              <label htmlFor="lab-select" className="mb-1 block text-mg-sm font-medium text-mg-ink-2">
                 Select
               </label>
               <Select id="lab-select" defaultValue="production">
@@ -187,7 +187,7 @@ export function ComponentsView() {
               </Select>
             </div>
             <div>
-              <label className="mb-1 block text-[12px] font-medium text-mg-ink-2">
+              <label className="mb-1 block text-mg-sm font-medium text-mg-ink-2">
                 Combobox (searchable)
               </label>
               <Combobox
@@ -203,7 +203,7 @@ export function ComponentsView() {
               />
             </div>
             <div>
-              <label htmlFor="lab-textarea" className="mb-1 block text-[12px] font-medium text-mg-ink-2">
+              <label htmlFor="lab-textarea" className="mb-1 block text-mg-sm font-medium text-mg-ink-2">
                 Textarea
               </label>
               <Textarea
@@ -214,7 +214,7 @@ export function ComponentsView() {
               />
             </div>
             <div>
-              <label htmlFor="lab-disabled" className="mb-1 block text-[12px] font-medium text-mg-ink-2">
+              <label htmlFor="lab-disabled" className="mb-1 block text-mg-sm font-medium text-mg-ink-2">
                 Disabled / mono
               </label>
               <Input
@@ -272,7 +272,7 @@ export function ComponentsView() {
               <div className="flex items-center gap-2">
                 <Kbd>⌘</Kbd>
                 <Kbd>K</Kbd>
-                <span className="text-[12px] text-mg-ink-3">Shortcut keycaps</span>
+                <span className="text-mg-sm text-mg-ink-muted">Shortcut keycaps</span>
               </div>
             </div>
           </div>
@@ -293,13 +293,13 @@ export function ComponentsView() {
               }
             >
               <div className="w-[260px] p-1">
-                <p className="text-[13px] font-medium text-mg-ink">Workspace quota</p>
-                <p className="mt-1 text-[12px] leading-4 text-mg-ink-3">
+                <p className="text-mg-base font-medium text-mg-ink">Workspace quota</p>
+                <p className="mt-1 text-mg-sm leading-4 text-mg-ink-muted">
                   128 of 200 workloads in use. Quotas reset on the first of the month.
                 </p>
                 <div className="mt-2 flex items-center justify-between rounded-control bg-mg-surface-subtle px-2 py-1.5">
-                  <span className="text-[12px] text-mg-ink-2">Usage</span>
-                  <span className="font-mono text-[12px] tabular-nums text-mg-ink">64%</span>
+                  <span className="text-mg-sm text-mg-ink-2">Usage</span>
+                  <span className="font-mono text-mg-sm tabular-nums text-mg-ink">64%</span>
                 </div>
               </div>
             </Popover>
@@ -385,8 +385,8 @@ export function ComponentsView() {
                 onClick={() => setSelected(item)}
                 className={
                   selected === item
-                    ? "mg-transition h-6 rounded-pill border border-mg-primary bg-mg-primary px-2.5 text-[12px] font-medium capitalize text-mg-primary-fg hover:bg-mg-primary-hover"
-                    : "mg-transition h-6 rounded-pill border border-mg-line-default bg-mg-surface px-2.5 text-[12px] capitalize text-mg-ink-2 hover:border-mg-line-strong hover:bg-mg-surface-subtle hover:text-mg-ink"
+                    ? "mg-transition h-6 rounded-pill border border-mg-primary bg-mg-primary px-2.5 text-mg-sm font-medium capitalize text-mg-primary-fg hover:bg-mg-primary-hover"
+                    : "mg-transition h-6 rounded-pill border border-mg-line-default bg-mg-surface px-2.5 text-mg-sm capitalize text-mg-ink-2 hover:border-mg-line-strong hover:bg-mg-surface-subtle hover:text-mg-ink"
                 }
               >
                 {item}
@@ -394,17 +394,17 @@ export function ComponentsView() {
             ))}
           </div>
           <div className="mt-4 max-w-[520px]">
-            <div className="grid grid-cols-[96px_1fr] gap-3 border-b border-mg-line py-2 text-[13px]">
-              <span className="text-[12px] text-mg-ink-3">Workload ID</span>
-              <span className="font-mono text-[12px] tabular-nums text-mg-ink">WRK-2048</span>
+            <div className="grid grid-cols-[96px_1fr] gap-3 border-b border-mg-line py-2 text-mg-base">
+              <span className="text-mg-sm text-mg-ink-muted">Workload ID</span>
+              <span className="font-mono text-mg-sm tabular-nums text-mg-ink">WRK-2048</span>
             </div>
-            <div className="grid grid-cols-[96px_1fr] gap-3 border-b border-mg-line py-2 text-[13px]">
-              <span className="text-[12px] text-mg-ink-3">Region</span>
-              <span className="font-mono text-[12px] tabular-nums text-mg-ink">us-east-1</span>
+            <div className="grid grid-cols-[96px_1fr] gap-3 border-b border-mg-line py-2 text-mg-base">
+              <span className="text-mg-sm text-mg-ink-muted">Region</span>
+              <span className="font-mono text-mg-sm tabular-nums text-mg-ink">us-east-1</span>
             </div>
-            <div className="grid grid-cols-[96px_1fr] gap-3 py-2 text-[13px]">
-              <span className="text-[12px] text-mg-ink-3">Updated</span>
-              <span className="font-mono text-[12px] tabular-nums text-mg-ink">14:32:08</span>
+            <div className="grid grid-cols-[96px_1fr] gap-3 py-2 text-mg-base">
+              <span className="text-mg-sm text-mg-ink-muted">Updated</span>
+              <span className="font-mono text-mg-sm tabular-nums text-mg-ink">14:32:08</span>
             </div>
           </div>
         </Section>

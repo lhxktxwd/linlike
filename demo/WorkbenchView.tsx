@@ -8,7 +8,6 @@ import {
   Download,
   Ellipsis,
   ExternalLink,
-  Gauge,
   List,
   Pause,
   Plus,
@@ -20,7 +19,6 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import {
-  Badge,
   Button,
   Checkbox,
   Combobox,
@@ -174,7 +172,7 @@ export function WorkbenchView({
       render: (workload) => (
         <span className="flex min-w-0 items-center gap-2">
           <span className="truncate font-medium text-mg-ink">{workload.name}</span>
-          <span className="hidden truncate font-mono text-[11px] tabular-nums text-mg-ink-3 lg:inline">
+          <span className="hidden truncate font-mono text-mg-xs tabular-nums text-mg-ink-muted lg:inline">
             {workload.service}
           </span>
         </span>
@@ -185,7 +183,7 @@ export function WorkbenchView({
       header: "ID",
       width: 92,
       render: (workload) => (
-        <span className="font-mono text-[12px] tabular-nums text-mg-ink-2">{workload.id}</span>
+        <span className="font-mono text-mg-sm tabular-nums text-mg-ink-2">{workload.id}</span>
       ),
     },
     {
@@ -199,7 +197,7 @@ export function WorkbenchView({
       header: "Region",
       width: 132,
       render: (workload) => (
-        <span className="font-mono text-[12px] tabular-nums text-mg-ink-2">{workload.region}</span>
+        <span className="font-mono text-mg-sm tabular-nums text-mg-ink-2">{workload.region}</span>
       ),
     },
     {
@@ -208,7 +206,7 @@ export function WorkbenchView({
       width: 84,
       align: "right",
       render: (workload) => (
-        <span className="font-mono text-[12px] tabular-nums text-mg-ink">
+        <span className="font-mono text-mg-sm tabular-nums text-mg-ink">
           {workload.latency > 0 ? `${workload.latency}ms` : "—"}
         </span>
       ),
@@ -218,7 +216,7 @@ export function WorkbenchView({
       header: "Owner",
       width: 116,
       render: (workload) => (
-        <span className="truncate text-[12px] text-mg-ink-2">{workload.owner}</span>
+        <span className="truncate text-mg-sm text-mg-ink-2">{workload.owner}</span>
       ),
     },
     {
@@ -227,7 +225,7 @@ export function WorkbenchView({
       width: 92,
       align: "right",
       render: (workload) => (
-        <span className="font-mono text-[12px] tabular-nums text-mg-ink-3">
+        <span className="font-mono text-mg-sm tabular-nums text-mg-ink-muted">
           {workload.updated}
         </span>
       ),
@@ -274,7 +272,7 @@ export function WorkbenchView({
             <button
               type="button"
               aria-label={`Actions for ${workload.name}`}
-              className="mg-transition flex size-7 items-center justify-center rounded-control text-mg-ink-3 hover:bg-mg-shell-hover hover:text-mg-ink active:bg-mg-shell-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
+              className="mg-transition flex size-7 items-center justify-center rounded-control text-mg-ink-muted hover:bg-mg-shell-hover hover:text-mg-ink active:bg-mg-shell-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
             >
               <Ellipsis size={15} strokeWidth={1.6} aria-hidden="true" />
             </button>
@@ -293,16 +291,15 @@ export function WorkbenchView({
         ]}
         actions={
           <>
+            <Button variant="secondary" size="sm" className="rounded-pill" onClick={onOpenCommand}>
+              <StatusDot tone="ok" />
+              <span>Autopilot On</span>
+            </Button>
             <Tooltip content="Open command palette" shortcut="⌘K">
-              <Button variant="ghost" size="sm" onClick={onOpenCommand}>
-                <SquareTerminal size={14} strokeWidth={1.6} aria-hidden="true" />
-                <span className="hidden sm:inline">Commands</span>
-                <Kbd className="hidden md:inline-flex">⌘K</Kbd>
+              <Button variant="ghost" size="icon-sm" aria-label="Notifications">
+                <Bell size={15} strokeWidth={1.6} aria-hidden="true" />
               </Button>
             </Tooltip>
-            <Button variant="ghost" size="icon-sm" aria-label="Notifications">
-              <Bell size={15} strokeWidth={1.6} aria-hidden="true" />
-            </Button>
             <Button variant="primary" size="sm">
               <Plus size={14} strokeWidth={1.8} aria-hidden="true" />
               New workload
@@ -313,12 +310,12 @@ export function WorkbenchView({
 
       <InlineMetricsStrip
         items={[
-          { label: "Active workloads", value: "128", icon: <Gauge size={14} strokeWidth={1.6} /> },
+          { label: "Active workloads", value: "128" },
           { label: "P95 latency", value: "184", suffix: "ms" },
-          { label: "Error rate", value: "0.42", suffix: "%" },
+          { label: "Auto pass rate", value: "92.4", suffix: "%" },
+          { label: "Avg review time", value: "06m 18s" },
+          { label: "Open anomalies", value: "1" },
           { label: "Monthly spend", value: "¥12,480" },
-          { label: "Queue depth", value: "24" },
-          { label: "Uptime 30d", value: "99.98", suffix: "%" },
         ]}
       />
 
@@ -327,6 +324,14 @@ export function WorkbenchView({
           id: tab.id,
           label: tab.label,
           count: counts[tab.id],
+          tone:
+            tab.id === "ok"
+              ? "ok"
+              : tab.id === "warn"
+                ? "warn"
+                : tab.id === "err"
+                  ? "err"
+                  : undefined,
         }))}
         activeFilter={filter}
         onFilterChange={setFilter}
@@ -341,7 +346,7 @@ export function WorkbenchView({
         onViewChange={setView}
       />
 
-      <div className="flex h-8 shrink-0 items-center justify-between border-b border-mg-line px-4 text-[12px] text-mg-ink-3">
+      <div className="flex h-8 shrink-0 items-center justify-between border-b border-mg-line px-4 text-mg-sm text-mg-ink-muted">
         <span className="flex items-center gap-2">
           <Search size={13} strokeWidth={1.6} aria-hidden="true" />
           <span>
@@ -351,7 +356,7 @@ export function WorkbenchView({
         </span>
         <span className="hidden items-center gap-2 sm:flex">
           <Clock3 size={13} strokeWidth={1.6} aria-hidden="true" />
-          <span>Synced 14:32</span>
+          <span>Single click a row to open details</span>
         </span>
       </div>
 
@@ -419,10 +424,10 @@ export function WorkbenchView({
         <button
           type="button"
           onClick={onOpenCommand}
-          className="mg-transition fixed bottom-5 left-1/2 z-40 flex h-9 -translate-x-1/2 items-center gap-2.5 rounded-float border border-mg-line bg-mg-surface px-3 text-[13px] text-mg-ink-2 shadow-mg-pod hover:border-mg-line-strong hover:bg-mg-surface-subtle hover:text-mg-ink active:bg-mg-shell-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus focus-visible:ring-offset-2 focus-visible:ring-offset-mg-shell"
+          className="mg-transition absolute bottom-mg-18 right-mg-18 z-40 flex h-11 w-mg-446 max-w-[calc(100%-var(--spacing-mg-36))] items-center gap-2.5 rounded-float bg-mg-surface/96 px-3.5 text-mg-base text-mg-ink-2 shadow-mg-pod backdrop-blur-[var(--spacing-mg-12)] hover:bg-mg-surface hover:text-mg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus focus-visible:ring-offset-2 focus-visible:ring-offset-mg-surface"
         >
-          <SquareTerminal size={15} strokeWidth={1.6} aria-hidden="true" className="text-mg-ink-3" />
-          <span>Search workloads or run a command…</span>
+          <SquareTerminal size={15} strokeWidth={1.6} aria-hidden="true" className="text-mg-ink-muted" />
+          <span className="flex-1 text-left">Command pod</span>
           <Kbd>⌘K</Kbd>
         </button>
       ) : null}
@@ -430,18 +435,20 @@ export function WorkbenchView({
       <Drawer
         open={drawerOpen}
         onOpenChange={setDrawerOpen}
-        entityId={activeWorkload ? `${activeWorkload.id} · ${activeWorkload.region}` : undefined}
+        surface="canvas"
+        entityId={activeWorkload?.id}
+        status={
+          activeWorkload ? (
+            <StatusDot tone={activeWorkload.status} label={activeWorkload.statusLabel} />
+          ) : undefined
+        }
         title={activeWorkload?.name ?? "Workload"}
-        description="Production workload · Changes are logged to the audit trail."
         width={464}
+        footerStart={<span>⌘S to save · changes are audited</span>}
         footer={
           <>
-            <Button variant="ghost" size="sm" onClick={() => setDrawerOpen(false)}>
+            <Button variant="secondary" size="sm" onClick={() => setDrawerOpen(false)}>
               Cancel
-            </Button>
-            <Button variant="danger" size="sm">
-              <Trash2 size={14} strokeWidth={1.6} aria-hidden="true" />
-              Delete
             </Button>
             <Button variant="primary" size="sm" loading={saving} onClick={saveWorkload}>
               Save changes
@@ -452,12 +459,7 @@ export function WorkbenchView({
         {activeWorkload ? (
           <div className="space-y-5">
             <section>
-              <div className="mb-2 flex items-center justify-between">
-                <h3 className="text-[12px] font-medium uppercase tracking-[0.05em] text-mg-ink-3">
-                  Overview
-                </h3>
-                <Badge tone={activeWorkload.status}>{activeWorkload.statusLabel}</Badge>
-              </div>
+              <h3 className="mb-2 text-mg-xs-plus font-medium text-mg-ink-muted">Overview</h3>
               <div className="space-y-0.5">
                 <InlinePropertyRow
                   label="Workload ID"
@@ -496,14 +498,14 @@ export function WorkbenchView({
             </section>
 
             <section className="border-t border-mg-line pt-4">
-              <h3 className="mb-3 text-[12px] font-medium uppercase tracking-[0.05em] text-mg-ink-3">
+              <h3 className="mb-3 text-mg-xs-plus font-medium text-mg-ink-muted">
                 Configuration
               </h3>
               <div className="space-y-3">
                 <div>
                   <label
                     htmlFor="workload-name"
-                    className="mb-1 block text-[12px] font-medium text-mg-ink-2"
+                    className="mb-1 block text-mg-sm font-medium text-mg-ink-2"
                   >
                     Display name
                   </label>
@@ -524,7 +526,7 @@ export function WorkbenchView({
                   <div>
                     <label
                       htmlFor="workload-replicas"
-                      className="mb-1 block text-[12px] font-medium text-mg-ink-2"
+                      className="mb-1 block text-mg-sm font-medium text-mg-ink-2"
                     >
                       Replicas
                     </label>
@@ -544,7 +546,7 @@ export function WorkbenchView({
                   <div>
                     <label
                       htmlFor="workload-runtime"
-                      className="mb-1 block text-[12px] font-medium text-mg-ink-2"
+                      className="mb-1 block text-mg-sm font-medium text-mg-ink-2"
                     >
                       Runtime
                     </label>
@@ -565,7 +567,7 @@ export function WorkbenchView({
                 <div>
                   <label
                     htmlFor="workload-endpoint"
-                    className="mb-1 block text-[12px] font-medium text-mg-ink-2"
+                    className="mb-1 block text-mg-sm font-medium text-mg-ink-2"
                   >
                     Public endpoint
                   </label>
@@ -586,7 +588,7 @@ export function WorkbenchView({
                 <div>
                   <label
                     htmlFor="workload-tier"
-                    className="mb-1 block text-[12px] font-medium text-mg-ink-2"
+                    className="mb-1 block text-mg-sm font-medium text-mg-ink-2"
                   >
                     Environment
                   </label>
@@ -600,7 +602,7 @@ export function WorkbenchView({
                 <div>
                   <label
                     htmlFor="workload-notes"
-                    className="mb-1 block text-[12px] font-medium text-mg-ink-2"
+                    className="mb-1 block text-mg-sm font-medium text-mg-ink-2"
                   >
                     Change note
                   </label>
@@ -613,7 +615,7 @@ export function WorkbenchView({
                   />
                 </div>
 
-                <div className="flex items-start justify-between gap-4 rounded-control border border-mg-line bg-mg-surface-subtle px-3 py-2.5">
+                <div className="flex flex-wrap items-start gap-x-5 gap-y-2 pt-1">
                   <Switch
                     label="Auto-scale"
                     description="Scale replicas between 2 and 24 based on p95."
@@ -631,29 +633,29 @@ export function WorkbenchView({
             </section>
 
             <section className="border-t border-mg-line pt-4">
-              <h3 className="mb-2 text-[12px] font-medium uppercase tracking-[0.05em] text-mg-ink-3">
+              <h3 className="mb-2 text-mg-xs-plus font-medium text-mg-ink-muted">
                 Recent activity
               </h3>
-              <div className="space-y-2 text-[12px] text-mg-ink-2">
+              <div className="space-y-2 text-mg-sm text-mg-ink-2">
                 <div className="flex items-center gap-2">
-                  <ArrowDownToLine size={14} strokeWidth={1.6} className="text-mg-ink-3" aria-hidden="true" />
+                  <ArrowDownToLine size={14} strokeWidth={1.6} className="text-mg-ink-muted" aria-hidden="true" />
                   <span className="flex-1">Rollout completed to 12 replicas</span>
-                  <span className="font-mono tabular-nums text-mg-ink-3">14:02</span>
+                  <span className="font-mono tabular-nums text-mg-ink-muted">14:02</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <TriangleAlert size={14} strokeWidth={1.6} className="text-mg-warn" aria-hidden="true" />
                   <span className="flex-1">Latency alert resolved</span>
-                  <span className="font-mono tabular-nums text-mg-ink-3">13:18</span>
+                  <span className="font-mono tabular-nums text-mg-ink-muted">13:18</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CircleAlert size={14} strokeWidth={1.6} className="text-mg-ink-3" aria-hidden="true" />
+                  <CircleAlert size={14} strokeWidth={1.6} className="text-mg-ink-muted" aria-hidden="true" />
                   <span className="flex-1">Configuration snapshot created</span>
-                  <span className="font-mono tabular-nums text-mg-ink-3">11:40</span>
+                  <span className="font-mono tabular-nums text-mg-ink-muted">11:40</span>
                 </div>
               </div>
               <button
                 type="button"
-                className="mg-transition mt-3 inline-flex items-center gap-1 rounded-[4px] text-[12px] text-mg-ink-2 hover:text-mg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
+                className="mg-transition mt-3 inline-flex items-center gap-1 rounded-mg-xs text-mg-sm text-mg-ink-2 hover:text-mg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
               >
                 Open audit log
                 <ChevronRight size={13} strokeWidth={1.6} aria-hidden="true" />

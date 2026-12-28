@@ -201,6 +201,7 @@ export function App() {
         }
         sidebar={
           <Sidebar
+            className="hidden md:flex"
             title="Coldline Ops"
             groups={groups}
             activeId={page}
@@ -212,11 +213,11 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setCommandOpen(true)}
-                className="mg-transition flex h-7 w-full items-center gap-2 rounded-control px-2 text-[12px] text-mg-ink-2 hover:bg-mg-shell-hover hover:text-mg-ink active:bg-mg-shell-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
+                className="mg-transition flex h-7 w-full items-center gap-2 rounded-control px-2 text-mg-sm text-mg-ink-2 hover:bg-mg-shell-hover hover:text-mg-ink active:bg-mg-shell-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
               >
                 <Command size={14} strokeWidth={1.6} aria-hidden="true" />
                 <span className="flex-1 text-left">Command pod</span>
-                <span className="font-mono text-[11px] tabular-nums text-mg-ink-3">⌘K</span>
+                <span className="font-mono text-mg-xs tabular-nums text-mg-ink-muted">⌘K</span>
               </button>
             }
           />

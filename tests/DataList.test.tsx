@@ -115,4 +115,29 @@ describe("DataList", () => {
     expect(onRowClick).toHaveBeenCalledWith(rows[0]);
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
+
+  it("toggles selection with Space while Enter opens the row", async () => {
+    const user = userEvent.setup();
+    const onRowClick = vi.fn();
+    render(
+      <DataList
+        ariaLabel="Workloads"
+        rows={rows}
+        columns={columns}
+        getRowId={(row) => row.id}
+        rowLabel={(row) => row.name}
+        onRowClick={onRowClick}
+      />,
+    );
+
+    const row = screen.getByRole("row", { name: /Checkout API/ });
+    row.focus();
+    await user.keyboard(" ");
+    expect(row).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("status")).toHaveTextContent("1 selected");
+    expect(onRowClick).not.toHaveBeenCalled();
+
+    await user.keyboard("{Enter}");
+    expect(onRowClick).toHaveBeenCalledWith(rows[0]);
+  });
 });

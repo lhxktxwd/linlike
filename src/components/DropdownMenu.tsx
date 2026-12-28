@@ -40,6 +40,7 @@ type TriggerProps = {
 };
 
 export interface DropdownMenuProps {
+  /** Must be a focusable element with its own `focus-visible` ring (e.g. a Button). */
   trigger: ReactNode;
   items: DropdownMenuItem[];
   onSelect?: (id: string) => void;
@@ -166,7 +167,7 @@ export function DropdownMenu({
             style={style}
             onKeyDown={handleKeyDown}
             className={cn(
-              "mg-float min-w-[176px] rounded-control-lg border border-mg-line bg-mg-surface p-1 text-mg-ink shadow-mg-pod focus:outline-none",
+              "mg-float min-w-mg-176 rounded-control-lg bg-mg-surface p-1 text-mg-ink shadow-mg-pod focus:outline-none",
               contentClassName,
             )}
           >
@@ -185,8 +186,8 @@ export function DropdownMenu({
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => selectItem(item)}
                   className={cn(
-                    "mg-transition flex h-7 w-full items-center gap-2 rounded-control px-2 text-left text-[13px]",
-                    "focus:outline-none",
+                    "mg-transition flex h-7 w-full items-center gap-2 rounded-control px-2 text-left text-mg-base",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus focus-visible:ring-inset",
                     index === activeIndex && !item.disabled && "bg-mg-shell-hover",
                     item.danger
                       ? "text-mg-err"
@@ -203,7 +204,7 @@ export function DropdownMenu({
                   ) : null}
                   <span className="min-w-0 flex-1 truncate">{item.label}</span>
                   {item.shortcut ? (
-                    <Kbd className="h-4 min-w-4 px-1 text-[10px]">{item.shortcut}</Kbd>
+                    <Kbd className="h-4 min-w-4 px-1 text-mg-2xs">{item.shortcut}</Kbd>
                   ) : null}
                 </button>
               </div>

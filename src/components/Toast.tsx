@@ -90,7 +90,7 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
       className={cn(
-        "mg-float pointer-events-auto flex w-[min(360px,calc(100vw-32px))] items-start gap-2.5 rounded-control-lg border border-mg-line bg-mg-surface px-3 py-2.5 text-mg-ink shadow-mg-pod",
+        "mg-float pointer-events-auto flex w-[min(var(--spacing-mg-360),calc(100vw-var(--spacing-mg-32)))] items-start gap-2.5 rounded-canvas bg-mg-surface px-3 py-2.5 text-mg-ink shadow-mg-pod",
         className,
       )}
       {...props}
@@ -103,9 +103,9 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
         )}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-[13px] font-medium leading-5 text-mg-ink">{title}</p>
+        <p className="text-mg-base font-medium leading-5 text-mg-ink">{title}</p>
         {description ? (
-          <p className="mt-0.5 text-[12px] leading-4 text-mg-ink-2">{description}</p>
+          <p className="mt-0.5 text-mg-sm leading-4 text-mg-ink-2">{description}</p>
         ) : null}
         {action ? <div className="mt-2">{action}</div> : null}
       </div>
@@ -114,7 +114,7 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
           type="button"
           aria-label="Dismiss notification"
           onClick={onClose}
-          className="mg-transition -mr-1 -mt-1 flex size-6 shrink-0 items-center justify-center rounded-control text-mg-ink-3 hover:bg-mg-shell-hover hover:text-mg-ink active:bg-mg-shell-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
+          className="mg-transition -mr-1 -mt-1 flex size-6 shrink-0 items-center justify-center rounded-control text-mg-ink-muted hover:bg-mg-shell-hover hover:text-mg-ink active:bg-mg-shell-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
         >
           <X size={14} strokeWidth={1.6} aria-hidden="true" />
         </button>
@@ -198,6 +198,7 @@ export function ToastProvider({
       {children}
       <Portal>
         <div
+          role="region"
           aria-label="Notifications"
           className={cn(
             "pointer-events-none fixed z-[100] flex max-h-screen flex-col gap-2",

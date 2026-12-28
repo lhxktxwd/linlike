@@ -105,7 +105,7 @@ export const InlinePropertyRow = forwardRef<HTMLDivElement, InlinePropertyRowPro
         {...props}
       >
         <div
-          className="shrink-0 pt-1.5 text-[12px] leading-4 text-mg-ink-3"
+          className="shrink-0 pt-1.5 text-mg-sm leading-4 text-mg-ink-muted"
           style={{ width: labelWidth }}
         >
           {label}
@@ -133,8 +133,8 @@ export const InlinePropertyRow = forwardRef<HTMLDivElement, InlinePropertyRowPro
                     }
                   }}
                   className={cn(
-                    "mg-transition block min-h-[64px] w-full resize-y rounded-control border bg-mg-surface px-2 py-1 text-[13px] leading-5 text-mg-ink",
-                    "focus:border-mg-focus focus:outline-none focus:ring-2 focus:ring-mg-focus/20",
+                    "mg-transition block min-h-mg-64 w-full resize-y rounded-control border bg-mg-surface px-2 py-1 text-mg-base leading-5 text-mg-ink",
+                    "focus:border-mg-ink focus:outline-none focus:ring-2 focus:ring-mg-line-strong/25",
                     error
                       ? "border-mg-err bg-mg-err-bg focus:border-mg-err focus:ring-mg-err/20"
                       : "border-mg-line-default",
@@ -161,8 +161,8 @@ export const InlinePropertyRow = forwardRef<HTMLDivElement, InlinePropertyRowPro
                     }
                   }}
                   className={cn(
-                    "mg-transition h-control w-full rounded-control border bg-mg-surface px-2 text-[13px] text-mg-ink",
-                    "focus:border-mg-focus focus:outline-none focus:ring-2 focus:ring-mg-focus/20",
+                    "mg-transition h-control w-full rounded-control border bg-mg-surface px-2 text-mg-base text-mg-ink",
+                    "focus:border-mg-ink focus:outline-none focus:ring-2 focus:ring-mg-line-strong/25",
                     error
                       ? "border-mg-err bg-mg-err-bg focus:border-mg-err focus:ring-mg-err/20"
                       : "border-mg-line-default",
@@ -179,22 +179,22 @@ export const InlinePropertyRow = forwardRef<HTMLDivElement, InlinePropertyRowPro
               aria-label={`Edit ${typeof label === "string" ? label : "property"}`}
               onClick={beginEditing}
               className={cn(
-                "mg-transition flex min-h-7 w-full items-center justify-between gap-2 rounded-control px-2 py-1 text-left text-[13px]",
+                "mg-transition flex min-h-7 w-full items-center justify-between gap-2 rounded-control px-2 py-1 text-left text-mg-base",
                 "hover:bg-mg-shell focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus",
                 "disabled:pointer-events-none disabled:opacity-45",
                 mono && "font-mono tabular-nums",
-                isEmpty ? "text-mg-ink-3" : "text-mg-ink",
+                isEmpty ? "text-mg-ink-muted" : "text-mg-ink",
               )}
             >
               <span className="min-w-0 truncate">{renderedValue}</span>
-              <span className="flex shrink-0 items-center gap-1 text-mg-ink-3 opacity-0 transition-opacity duration-100 group-hover:opacity-100 group-focus-within:opacity-100">
+              <span className="flex shrink-0 items-center gap-1 text-mg-ink-muted opacity-0 transition-opacity duration-100 group-hover:opacity-100 group-focus-within:opacity-100">
                 <Pencil size={13} strokeWidth={1.6} aria-hidden="true" />
               </span>
             </button>
           ) : (
             <div
               className={cn(
-                "flex min-h-7 items-center px-2 py-1 text-[13px] text-mg-ink",
+                "flex min-h-7 items-center px-2 py-1 text-mg-base text-mg-ink",
                 mono && "font-mono tabular-nums",
               )}
             >
@@ -217,7 +217,7 @@ export const InlinePropertyRow = forwardRef<HTMLDivElement, InlinePropertyRowPro
                 aria-label="Cancel"
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={cancel}
-                className="mg-transition flex size-6 items-center justify-center rounded-control text-mg-ink-3 hover:bg-mg-shell-hover hover:text-mg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
+                className="mg-transition flex size-6 items-center justify-center rounded-control text-mg-ink-muted hover:bg-mg-shell-hover hover:text-mg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
               >
                 <X size={13} strokeWidth={1.6} aria-hidden="true" />
               </button>

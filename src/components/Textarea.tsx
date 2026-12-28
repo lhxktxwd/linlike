@@ -48,12 +48,12 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           aria-invalid={isInvalid || undefined}
           aria-describedby={describedBy}
           className={cn(
-            "mg-transition block min-h-[72px] w-full resize-y rounded-control border bg-mg-surface px-2.5 py-1.5 text-[13px] leading-5 text-mg-ink",
-            "placeholder:text-mg-ink-3",
+            "mg-transition block min-h-mg-72 w-full resize-y rounded-control border border-mg-line-default bg-mg-surface px-2.5 py-1.5 text-mg-base leading-5 text-mg-ink",
+            "placeholder:text-mg-ink-muted",
             "hover:border-mg-line-strong",
-            "focus:border-mg-focus focus:outline-none focus:ring-2 focus:ring-mg-focus/20",
-            "disabled:cursor-not-allowed disabled:border-mg-line disabled:bg-mg-surface-subtle disabled:text-mg-ink-3",
-            "read-only:border-mg-line read-only:bg-mg-surface-subtle read-only:text-mg-ink-3",
+            "focus:border-mg-ink focus:outline-none focus:ring-2 focus:ring-mg-line-strong/25",
+            "disabled:cursor-not-allowed disabled:border-mg-line disabled:bg-mg-surface-subtle disabled:text-mg-ink-muted",
+            "read-only:border-mg-line read-only:bg-mg-surface-subtle read-only:text-mg-ink-muted",
             mono && "font-mono tabular-nums",
             isInvalid &&
               "border-mg-err bg-mg-err-bg hover:border-mg-err focus:border-mg-err focus:ring-mg-err/20",

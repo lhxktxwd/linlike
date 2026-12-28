@@ -28,6 +28,7 @@ type TriggerProps = {
 };
 
 export interface PopoverProps {
+  /** Must be a focusable element with its own `focus-visible` ring (e.g. a Button). */
   trigger: ReactNode;
   children: ReactNode | ((close: () => void) => ReactNode);
   open?: boolean;
@@ -115,7 +116,7 @@ export function Popover({
             data-state={state}
             style={style}
             className={cn(
-              "mg-float rounded-control-lg border border-mg-line bg-mg-surface p-1.5 text-mg-ink shadow-mg-pod",
+              "mg-float rounded-control-lg bg-mg-surface p-1.5 text-mg-ink shadow-mg-pod",
               contentClassName,
             )}
           >

@@ -43,7 +43,7 @@ export interface CommandPodProps {
   enableHotkey?: boolean;
   showLauncher?: boolean;
   launcherLabel?: string;
-  position?: "center" | "bottom";
+  position?: "center" | "bottom" | "corner";
   ariaLabel?: string;
   className?: string;
 }
@@ -209,14 +209,14 @@ export function CommandPod({
           type="button"
           onClick={() => setOpen(true)}
           className={cn(
-            "mg-transition fixed bottom-5 left-1/2 z-40 flex h-9 -translate-x-1/2 items-center gap-2.5 rounded-float border border-mg-line bg-mg-surface px-3 text-[13px] text-mg-ink-2 shadow-mg-pod",
-            "hover:border-mg-line-strong hover:bg-mg-surface-subtle hover:text-mg-ink active:bg-mg-shell-hover",
+            "mg-transition fixed bottom-5 left-1/2 z-40 flex h-9 -translate-x-1/2 items-center gap-2.5 rounded-float bg-mg-surface/96 px-3 text-mg-base text-mg-ink-2 shadow-mg-pod backdrop-blur-[var(--spacing-mg-12)]",
+            "hover:bg-mg-surface-subtle hover:text-mg-ink active:bg-mg-shell-hover",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus focus-visible:ring-offset-2 focus-visible:ring-offset-mg-shell",
             "disabled:pointer-events-none disabled:opacity-45",
             className,
           )}
         >
-          <Terminal size={15} strokeWidth={1.6} aria-hidden="true" className="text-mg-ink-3" />
+          <Terminal size={15} strokeWidth={1.6} aria-hidden="true" className="text-mg-ink-muted" />
           <span>{launcherLabel}</span>
           <Kbd>{hotkeyLabel}</Kbd>
         </button>
@@ -225,7 +225,7 @@ export function CommandPod({
       {mounted ? (
         <Portal>
           <div
-            className="mg-overlay fixed inset-0 z-[90] bg-mg-overlay"
+            className="mg-overlay fixed inset-0 z-[90]"
             data-state={state}
             onMouseDown={(event) => {
               if (event.target === event.currentTarget) close();
@@ -239,12 +239,17 @@ export function CommandPod({
               data-state={state}
               onMouseDown={(event) => event.stopPropagation()}
               className={cn(
-                "mg-float absolute left-1/2 w-[min(560px,calc(100vw-32px))] -translate-x-1/2 overflow-hidden rounded-float border border-mg-line bg-mg-surface text-mg-ink shadow-mg-pod",
-                position === "center" ? "top-[14vh]" : "bottom-6",
+              "mg-float overflow-hidden rounded-float bg-mg-surface/96 text-mg-ink shadow-mg-pod backdrop-blur-[var(--spacing-mg-12)]",
+                position === "center" &&
+                "absolute left-1/2 top-[14vh] w-[min(var(--spacing-mg-560),calc(100vw-var(--spacing-mg-32)))] -translate-x-1/2",
+                position === "bottom" &&
+                "absolute bottom-6 left-1/2 w-[min(var(--spacing-mg-560),calc(100vw-var(--spacing-mg-32)))] -translate-x-1/2",
+                position === "corner" &&
+                "absolute bottom-mg-18 right-mg-18 w-mg-446 max-w-[calc(100%-var(--spacing-mg-36))]",
               )}
             >
               <div className="flex h-11 items-center gap-2.5 border-b border-mg-line px-3.5">
-                <Search size={16} strokeWidth={1.6} aria-hidden="true" className="shrink-0 text-mg-ink-3" />
+                <Search size={16} strokeWidth={1.6} aria-hidden="true" className="shrink-0 text-mg-ink-muted" />
                 <input
                   ref={inputRef}
                   id={inputId}
@@ -260,7 +265,7 @@ export function CommandPod({
                   onChange={(event) => setQuery(event.target.value)}
                   onKeyDown={handleInputKeyDown}
                   placeholder={placeholder}
-                  className="h-full flex-1 bg-transparent text-[14px] text-mg-ink placeholder:text-mg-ink-3 focus:outline-none"
+                  className="h-full flex-1 bg-transparent text-mg-md text-mg-ink placeholder:text-mg-ink-muted focus:outline-none"
                 />
                 <Kbd>ESC</Kbd>
               </div>
@@ -269,16 +274,16 @@ export function CommandPod({
                 id={listId}
                 role="listbox"
                 aria-label={ariaLabel}
-                className="max-h-[min(420px,58vh)] overflow-y-auto p-1.5"
+                className="max-h-[min(var(--spacing-mg-420),58vh)] overflow-y-auto p-1.5"
               >
                 {filtered.length === 0 ? (
-                  <p className="px-3 py-8 text-center text-[13px] text-mg-ink-3">
+                  <p className="px-3 py-8 text-center text-mg-base text-mg-ink-muted">
                     {emptyMessage}
                   </p>
                 ) : (
                   grouped.map((group) => (
                     <div key={group.label} className="mb-1 last:mb-0">
-                      <p className="px-2 pb-1 pt-1.5 text-[11px] font-medium uppercase tracking-[0.05em] text-mg-ink-3">
+                  <p className="px-2 pb-1 pt-1.5 text-mg-xs font-medium text-mg-ink-muted">
                         {group.label}
                       </p>
                       {group.items.map((item) => {
@@ -298,14 +303,14 @@ export function CommandPod({
                             onMouseEnter={() => !item.disabled && setActiveIndex(itemIndex)}
                             onClick={() => runItem(item)}
                             className={cn(
-                              "mg-transition flex min-h-9 w-full items-center gap-2.5 rounded-control px-2 py-1.5 text-left text-[13px]",
+                              "mg-transition flex min-h-9 w-full items-center gap-2.5 rounded-control px-2 py-1.5 text-left text-mg-base",
                               isActive ? "bg-mg-shell-hover" : "bg-transparent",
                               item.disabled
                                 ? "cursor-not-allowed opacity-45"
                                 : "cursor-pointer",
                             )}
                           >
-                            <span className="flex size-5 shrink-0 items-center justify-center rounded-[5px] border border-mg-line bg-mg-surface-subtle text-mg-ink-2">
+                            <span className="flex size-5 shrink-0 items-center justify-center rounded-mg-sm border border-mg-line bg-mg-surface-subtle text-mg-ink-2">
                               {item.icon ?? (
                                 <CornerDownLeft size={13} strokeWidth={1.6} aria-hidden="true" />
                               )}
@@ -313,7 +318,7 @@ export function CommandPod({
                             <span className="flex min-w-0 flex-1 flex-col">
                               <span className="truncate text-mg-ink">{item.label}</span>
                               {item.description ? (
-                                <span className="truncate text-[12px] leading-4 text-mg-ink-3">
+                                <span className="truncate text-mg-sm leading-4 text-mg-ink-muted">
                                   {item.description}
                                 </span>
                               ) : null}
@@ -326,7 +331,7 @@ export function CommandPod({
                   ))
                 )}
               </div>
-              <div className="flex h-8 items-center justify-between border-t border-mg-line px-3 text-[11px] text-mg-ink-3">
+              <div className="flex h-8 items-center justify-between border-t border-mg-line px-3 text-mg-xs text-mg-ink-muted">
                 <span className="flex items-center gap-1.5">
                   <Kbd>↑</Kbd>
                   <Kbd>↓</Kbd>

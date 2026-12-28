@@ -3,12 +3,12 @@ import { cn } from "../lib/cn";
 import { FieldMessage } from "./Field";
 
 const fieldBase = [
-  "mg-transition w-full rounded-control border bg-mg-surface text-[13px] text-mg-ink",
-  "placeholder:text-mg-ink-3",
+  "mg-transition w-full rounded-control border border-mg-line-default bg-mg-surface text-mg-base text-mg-ink",
+  "placeholder:text-mg-ink-muted",
   "hover:border-mg-line-strong",
-  "focus:border-mg-focus focus:outline-none focus:ring-2 focus:ring-mg-focus/20",
-  "disabled:cursor-not-allowed disabled:border-mg-line disabled:bg-mg-surface-subtle disabled:text-mg-ink-3",
-  "read-only:border-mg-line read-only:bg-mg-surface-subtle read-only:text-mg-ink-3",
+  "focus:border-mg-ink focus:outline-none focus:ring-2 focus:ring-mg-line-strong/25",
+  "disabled:cursor-not-allowed disabled:border-mg-line disabled:bg-mg-surface-subtle disabled:text-mg-ink-muted",
+  "read-only:border-mg-line read-only:bg-mg-surface-subtle read-only:text-mg-ink-muted",
 ];
 
 const invalidField = [
@@ -60,7 +60,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     <div className={cn("w-full", wrapperClassName)}>
       <div className="relative flex w-full items-center">
         {leading ? (
-          <span className="pointer-events-none absolute left-2.5 flex items-center text-mg-ink-3">
+          <span className="pointer-events-none absolute left-2.5 flex items-center text-mg-ink-muted">
             {leading}
           </span>
         ) : null}
@@ -84,7 +84,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           {...props}
         />
         {trailing ? (
-          <span className="absolute right-2.5 flex items-center text-mg-ink-3">
+          <span className="absolute right-2.5 flex items-center text-mg-ink-muted">
             {trailing}
           </span>
         ) : null}

@@ -11,6 +11,10 @@ const toneDot: Record<StatusTone, string> = {
   neutral: "bg-mg-ink-3",
 };
 
+export function statusDotClass(tone: StatusTone = "neutral"): string {
+  return toneDot[tone];
+}
+
 export interface StatusDotProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: StatusTone;
   label?: ReactNode;
@@ -25,7 +29,7 @@ export const StatusDot = forwardRef<HTMLSpanElement, StatusDotProps>(
     return (
       <span
         ref={ref}
-        className={cn("inline-flex items-center gap-1.5 text-[12px] leading-none text-mg-ink-2", className)}
+        className={cn("inline-flex items-center gap-1.5 text-mg-sm leading-none text-mg-ink-2", className)}
         {...props}
       >
         <span

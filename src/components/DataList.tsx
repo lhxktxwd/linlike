@@ -56,12 +56,12 @@ export const BatchBar = forwardRef<HTMLDivElement, BatchBarProps>(
         role="status"
         aria-live="polite"
         className={cn(
-          "flex h-9 items-center gap-3 rounded-control-lg border border-mg-line bg-mg-surface px-3 shadow-mg-pod",
+          "flex h-9 items-center gap-3 rounded-canvas bg-mg-surface px-3 shadow-mg-pod",
           className,
         )}
         {...props}
       >
-        <span className="flex items-center gap-1.5 text-[12px] text-mg-ink-2">
+        <span className="flex items-center gap-1.5 text-mg-sm text-mg-ink-2">
           <span className="font-mono font-medium tabular-nums text-mg-ink">{count}</span>
           {" "}
           <span>{label}</span>
@@ -73,7 +73,7 @@ export const BatchBar = forwardRef<HTMLDivElement, BatchBarProps>(
             type="button"
             aria-label="Clear selection"
             onClick={onClear}
-            className="mg-transition flex size-6 items-center justify-center rounded-control text-mg-ink-3 hover:bg-mg-shell-hover hover:text-mg-ink active:bg-mg-shell-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
+            className="mg-transition flex size-6 items-center justify-center rounded-control text-mg-ink-muted hover:bg-mg-shell-hover hover:text-mg-ink active:bg-mg-shell-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
           >
             <X size={14} strokeWidth={1.6} aria-hidden="true" />
           </button>
@@ -89,7 +89,7 @@ function toGridTemplate<T>(columns: DataListColumn<T>[], selectable: boolean): s
     if (typeof column.width === "string") return column.width;
     return "minmax(0, 1fr)";
   });
-  return `${selectable ? "36px " : ""}${tracks.join(" ")}`;
+  return `${selectable ? "var(--spacing-mg-36) " : ""}${tracks.join(" ")}`;
 }
 
 export function DataList<T>({
@@ -151,11 +151,16 @@ export function DataList<T>({
   };
 
   const handleRowKeyDown = (event: KeyboardEvent<HTMLDivElement>, row: T) => {
-    if (!onRowClick) return;
     if (event.target !== event.currentTarget) return;
-    if (event.key === "Enter" || event.key === " ") {
+    if (event.key === "Enter" && onRowClick) {
       event.preventDefault();
       onRowClick(row);
+      return;
+    }
+    if (event.key === " " && selectable) {
+      event.preventDefault();
+      const id = getRowId(row);
+      toggleRow(id, !selectedSet.has(id));
     }
   };
 
@@ -170,7 +175,7 @@ export function DataList<T>({
         <div
           role="row"
           className="sticky top-0 z-10 grid h-8 shrink-0 items-center border-b border-mg-line bg-mg-surface"
-          style={{ gridTemplateColumns }}
+          style={{ gridTemplateColumns, paddingLeft: 16, paddingRight: 16 }}
         >
           {selectable ? (
             <div role="columnheader" className="flex h-full items-center justify-center">
@@ -188,7 +193,7 @@ export function DataList<T>({
               key={column.id}
               role="columnheader"
               className={cn(
-                "flex h-full min-w-0 items-center px-2 text-[11px] font-medium uppercase tracking-[0.04em] text-mg-ink-3",
+                "flex h-full min-w-0 items-center px-2 text-mg-xs font-medium text-mg-ink-muted",
                 column.align === "right" && "justify-end text-right",
                 column.align === "center" && "justify-center text-center",
                 column.className,
@@ -200,7 +205,7 @@ export function DataList<T>({
         </div>
 
         {rows.length === 0 ? (
-          <div role="row" className="flex items-center justify-center px-4 py-10 text-[12px] text-mg-ink-3">
+          <div role="row" className="flex items-center justify-center px-4 py-10 text-mg-sm text-mg-ink-muted">
             {emptyState ?? "No items"}
           </div>
         ) : (
@@ -219,16 +224,16 @@ export function DataList<T>({
                 onClick={() => onRowClick?.(row)}
                 onKeyDown={(event) => handleRowKeyDown(event, row)}
                 className={cn(
-                  "mg-transition grid h-row shrink-0 items-center border-b border-mg-line text-[13px] text-mg-ink last:border-b-0",
+                  "mg-transition grid h-row shrink-0 items-center border-b border-mg-line text-mg-sm-plus text-mg-ink last:border-b-0",
                   onRowClick && "cursor-pointer",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-mg-focus",
                   selected
-                    ? "bg-mg-shell hover:bg-mg-shell-hover"
+                    ? "bg-mg-primary/[0.035] hover:bg-mg-primary/[0.055]"
                     : active
-                      ? "bg-mg-surface-subtle"
+                      ? "bg-mg-shell hover:bg-mg-shell-hover"
                       : "bg-mg-surface hover:bg-mg-surface-subtle",
                 )}
-                style={{ gridTemplateColumns }}
+                style={{ gridTemplateColumns, paddingLeft: 16, paddingRight: 16 }}
               >
                 {selectable ? (
                   <div

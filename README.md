@@ -141,6 +141,10 @@ through `cn()` (CVA + clsx + tailwind-merge).
    shortcuts use JetBrains Mono with `tabular-nums`.
 8. **Motion.** 100ms hover/active color transitions; 170ms ease-out for floating layers; respects
    `prefers-reduced-motion`.
+9. **Accessibility.** Tertiary body/meta text uses `mg-ink-muted` (`#5F6673`, ≥4.5:1 on
+   `#FFFFFF`/`#F4F5F7`/`#F9FAFB`); `mg-ink-3` is reserved for decorative icons and large text.
+   `Popover` and `DropdownMenu` receive their trigger from the caller, so that trigger must carry
+   its own `focus-visible` ring.
 
 `tokens.css` is the single source of truth for colors, fonts, radii, shadows, and sizing. Component
 files contain no hardcoded color values.

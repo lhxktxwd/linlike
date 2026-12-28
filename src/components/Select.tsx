@@ -60,10 +60,10 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             aria-invalid={isInvalid || undefined}
             aria-describedby={describedBy}
             className={cn(
-              "mg-transition h-control w-full appearance-none rounded-control border bg-mg-surface pl-2.5 pr-8 text-[13px] text-mg-ink",
+              "mg-transition h-control w-full appearance-none rounded-control border border-mg-line-default bg-mg-surface pl-2.5 pr-8 text-mg-base text-mg-ink",
               "hover:border-mg-line-strong",
-              "focus:border-mg-focus focus:outline-none focus:ring-2 focus:ring-mg-focus/20",
-              "disabled:cursor-not-allowed disabled:border-mg-line disabled:bg-mg-surface-subtle disabled:text-mg-ink-3",
+              "focus:border-mg-ink focus:outline-none focus:ring-2 focus:ring-mg-line-strong/25",
+              "disabled:cursor-not-allowed disabled:border-mg-line disabled:bg-mg-surface-subtle disabled:text-mg-ink-muted",
               selectSize === "sm" && "h-control-sm",
               isInvalid &&
                 "border-mg-err bg-mg-err-bg hover:border-mg-err focus:border-mg-err focus:ring-mg-err/20",
@@ -82,7 +82,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             aria-hidden="true"
             size={14}
             strokeWidth={1.6}
-            className="pointer-events-none absolute right-2.5 text-mg-ink-3"
+            className="pointer-events-none absolute right-2.5 text-mg-ink-muted"
           />
         </div>
         <FieldMessage

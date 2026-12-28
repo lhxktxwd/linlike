@@ -53,7 +53,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
       <label
         htmlFor={inputId}
         className={cn(
-          "inline-flex items-start gap-2 text-[13px] leading-5 text-mg-ink",
+          "inline-flex items-start gap-2 text-mg-base leading-5 text-mg-ink",
           disabled ? "cursor-not-allowed opacity-45" : "cursor-pointer",
         )}
       >
@@ -100,7 +100,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
           <span className="flex min-w-0 flex-col">
             {label ? <span className="select-none">{label}</span> : null}
             {description ? (
-              <span id={descriptionId} className="text-[12px] leading-4 text-mg-ink-3">
+              <span id={descriptionId} className="text-mg-sm leading-4 text-mg-ink-muted">
                 {description}
               </span>
             ) : null}

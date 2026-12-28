@@ -11,7 +11,7 @@ describe("Input", () => {
     expect(input).toHaveAttribute("aria-invalid", "true");
     expect(input).toHaveClass("border-mg-err", "bg-mg-err-bg");
     expect(message).toHaveTextContent("Name is required.");
-    expect(message).toHaveClass("text-[12px]", "text-mg-err");
+    expect(message).toHaveClass("text-mg-sm", "text-mg-err");
     expect(input).toHaveAttribute("aria-describedby", message.id);
   });
 
@@ -27,7 +27,7 @@ describe("Input", () => {
     const input = screen.getByRole("textbox", { name: "Slug" });
     expect(input).not.toHaveAttribute("aria-invalid");
     expect(input).not.toHaveClass("border-mg-err");
-    expect(screen.getByText("Lowercase letters only.")).toHaveClass("text-mg-ink-3");
+    expect(screen.getByText("Lowercase letters only.")).toHaveClass("text-mg-ink-muted");
   });
 
   it("accepts typing and applies mono + tabular numerals when requested", async () => {
@@ -43,7 +43,7 @@ describe("Input", () => {
     render(<Input aria-label="Locked" disabled defaultValue="WRK-2048" />);
     const input = screen.getByRole("textbox", { name: "Locked" });
     expect(input).toBeDisabled();
-    expect(input).toHaveClass("disabled:bg-mg-surface-subtle", "disabled:text-mg-ink-3");
+    expect(input).toHaveClass("disabled:bg-mg-surface-subtle", "disabled:text-mg-ink-muted");
   });
 });
 

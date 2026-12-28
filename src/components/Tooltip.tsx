@@ -101,7 +101,7 @@ export function Tooltip({
             data-state={state}
             style={style}
             className={cn(
-              "mg-float pointer-events-none z-[80] inline-flex max-w-[260px] items-center gap-1.5 rounded-control bg-mg-primary px-2 py-1 text-[12px] leading-4 text-mg-primary-fg shadow-mg-xs",
+              "mg-float pointer-events-none z-[80] inline-flex max-w-mg-260 items-center gap-1.5 rounded-control bg-mg-primary px-2 py-1 text-mg-sm leading-4 text-mg-primary-fg shadow-mg-xs",
               className,
             )}
           >

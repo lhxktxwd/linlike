@@ -207,23 +207,23 @@ export const Combobox = forwardRef<HTMLButtonElement, ComboboxProps>(
             }
           }}
           className={cn(
-            "mg-transition flex w-full items-center justify-between gap-2 rounded-control border bg-mg-surface px-2.5 text-left text-[13px]",
+            "mg-transition flex w-full items-center justify-between gap-2 rounded-control border border-mg-line-default bg-mg-surface px-2.5 text-left text-mg-base",
             "h-control",
             size === "sm" && "h-control-sm",
             "hover:border-mg-line-strong",
-            "focus-visible:border-mg-focus focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus/20",
-            "disabled:cursor-not-allowed disabled:border-mg-line disabled:bg-mg-surface-subtle disabled:text-mg-ink-3",
+            "focus-visible:border-mg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-line-strong/25",
+            "disabled:cursor-not-allowed disabled:border-mg-line disabled:bg-mg-surface-subtle disabled:text-mg-ink-muted",
             isInvalid &&
               "border-mg-err bg-mg-err-bg hover:border-mg-err focus-visible:border-mg-err focus-visible:ring-mg-err/20",
             className,
           )}
         >
           <span className="flex min-w-0 items-center gap-2">
-            {leading ? <span className="text-mg-ink-3">{leading}</span> : null}
+            {leading ? <span className="text-mg-ink-muted">{leading}</span> : null}
             <span
               className={cn(
                 "truncate",
-                selectedOption ? "text-mg-ink" : "text-mg-ink-3",
+                selectedOption ? "text-mg-ink" : "text-mg-ink-muted",
               )}
             >
               {selectedOption ? selectedOption.label : placeholder}
@@ -234,7 +234,7 @@ export const Combobox = forwardRef<HTMLButtonElement, ComboboxProps>(
             strokeWidth={1.6}
             aria-hidden="true"
             className={cn(
-              "shrink-0 text-mg-ink-3 transition-transform duration-100",
+              "shrink-0 text-mg-ink-muted transition-transform duration-100",
               open && "rotate-180",
             )}
           />
@@ -248,10 +248,10 @@ export const Combobox = forwardRef<HTMLButtonElement, ComboboxProps>(
               ref={floatingRef}
               data-state={state}
               style={style}
-              className="mg-float rounded-control-lg border border-mg-line bg-mg-surface shadow-mg-pod"
+              className="mg-float rounded-control-lg bg-mg-surface shadow-mg-pod"
             >
               <div className="flex h-8 items-center gap-2 border-b border-mg-line px-2.5">
-                <Search size={14} strokeWidth={1.6} aria-hidden="true" className="text-mg-ink-3" />
+                <Search size={14} strokeWidth={1.6} aria-hidden="true" className="text-mg-ink-muted" />
                 <input
                   ref={searchRef}
                   type="text"
@@ -270,7 +270,7 @@ export const Combobox = forwardRef<HTMLButtonElement, ComboboxProps>(
                   }}
                   onKeyDown={handleSearchKeyDown}
                   placeholder={searchPlaceholder}
-                  className="h-full flex-1 bg-transparent text-[13px] text-mg-ink placeholder:text-mg-ink-3 focus:outline-none"
+                  className="h-full flex-1 bg-transparent text-mg-base text-mg-ink placeholder:text-mg-ink-muted focus:outline-none"
                 />
               </div>
               <div
@@ -278,10 +278,10 @@ export const Combobox = forwardRef<HTMLButtonElement, ComboboxProps>(
                 id={listboxId}
                 role="listbox"
                 aria-label={ariaLabel ?? "Options"}
-                className="max-h-[240px] overflow-y-auto p-1"
+                className="max-h-mg-240 overflow-y-auto p-1"
               >
                 {filtered.length === 0 ? (
-                  <p className="px-2 py-4 text-center text-[12px] text-mg-ink-3">
+                  <p className="px-2 py-4 text-center text-mg-sm text-mg-ink-muted">
                     {emptyMessage}
                   </p>
                 ) : (
@@ -300,7 +300,7 @@ export const Combobox = forwardRef<HTMLButtonElement, ComboboxProps>(
                         onMouseDown={(event) => event.preventDefault()}
                         onClick={() => commit(option)}
                         className={cn(
-                          "mg-transition flex min-h-7 cursor-pointer items-center gap-2 rounded-control px-2 py-1 text-[13px]",
+                          "mg-transition flex min-h-7 cursor-pointer items-center gap-2 rounded-control px-2 py-1 text-mg-base",
                           isActive ? "bg-mg-shell-hover" : "bg-transparent",
                           option.disabled
                             ? "cursor-not-allowed opacity-45"
@@ -316,7 +316,7 @@ export const Combobox = forwardRef<HTMLButtonElement, ComboboxProps>(
                         <span className="flex min-w-0 flex-col">
                           <span className="truncate">{option.label}</span>
                           {option.description ? (
-                            <span className="truncate text-[12px] leading-4 text-mg-ink-3">
+                            <span className="truncate text-mg-sm leading-4 text-mg-ink-muted">
                               {option.description}
                             </span>
                           ) : null}

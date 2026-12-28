@@ -33,9 +33,9 @@ export interface DialogProps
 }
 
 const sizeClass = {
-  sm: "max-w-[360px]",
-  md: "max-w-[440px]",
-  lg: "max-w-[540px]",
+  sm: "max-w-mg-360",
+  md: "max-w-mg-440",
+  lg: "max-w-mg-540",
 } as const;
 
 export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
@@ -95,7 +95,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
           tabIndex={-1}
           data-state={state}
           className={cn(
-            "mg-float w-full rounded-float border border-mg-line bg-mg-surface text-mg-ink shadow-mg-pod focus:outline-none",
+            "mg-float w-full rounded-float bg-mg-surface text-mg-ink shadow-mg-pod focus:outline-none",
             sizeClass[size],
             className,
           )}
@@ -108,11 +108,11 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
               </span>
             ) : null}
             <div className="min-w-0 flex-1">
-              <h2 id={titleId} className="text-[14px] font-semibold leading-5 text-mg-ink">
+              <h2 id={titleId} className="text-mg-md font-semibold leading-5 text-mg-ink">
                 {title}
               </h2>
               {description ? (
-                <p id={descriptionId} className="mt-1 text-[13px] leading-5 text-mg-ink-2">
+                <p id={descriptionId} className="mt-1 text-mg-base leading-5 text-mg-ink-2">
                   {description}
                 </p>
               ) : null}
@@ -122,14 +122,14 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
                 type="button"
                 aria-label="Close dialog"
                 onClick={() => onOpenChange(false)}
-                className="mg-transition -mr-1 -mt-1 flex size-7 shrink-0 items-center justify-center rounded-control text-mg-ink-3 hover:bg-mg-shell-hover hover:text-mg-ink active:bg-mg-shell-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
+                className="mg-transition -mr-1 -mt-1 flex size-7 shrink-0 items-center justify-center rounded-control text-mg-ink-muted hover:bg-mg-shell-hover hover:text-mg-ink active:bg-mg-shell-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
               >
                 <X size={15} strokeWidth={1.6} aria-hidden="true" />
               </button>
             ) : null}
           </div>
           {children ? (
-            <div className="px-4 pb-3 text-[13px] text-mg-ink-2">{children}</div>
+            <div className="px-4 pb-3 text-mg-base text-mg-ink-2">{children}</div>
           ) : null}
           {footer ? (
             <div className="flex items-center justify-end gap-2 border-t border-mg-line px-4 py-3">

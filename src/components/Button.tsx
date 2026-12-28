@@ -13,17 +13,17 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "border-mg-primary bg-mg-primary text-mg-primary-fg hover:border-mg-primary-hover hover:bg-mg-primary-hover active:border-mg-primary active:bg-mg-primary",
+          "border-mg-primary bg-mg-primary text-mg-primary-fg shadow-mg-xs hover:border-mg-primary-hover hover:bg-mg-primary-hover active:border-mg-primary active:bg-mg-primary",
         secondary:
-          "border-mg-line-default bg-mg-surface text-mg-ink hover:border-mg-line-strong hover:bg-mg-surface-subtle active:border-mg-line-strong active:bg-mg-shell-hover",
+          "border-mg-line-default bg-mg-surface text-mg-ink shadow-mg-xs hover:border-mg-line-strong hover:bg-mg-surface-subtle active:border-mg-line-strong active:bg-mg-shell-hover",
         ghost:
           "border-transparent bg-transparent text-mg-ink-2 hover:bg-mg-shell-hover hover:text-mg-ink active:bg-mg-shell-active",
         danger:
           "border-mg-err/30 bg-mg-surface text-mg-err hover:border-mg-err/50 hover:bg-mg-err-bg active:border-mg-err active:bg-mg-err-bg",
       },
       size: {
-        sm: "h-control-sm px-2.5 text-[12px]",
-        md: "h-control px-3 text-[13px]",
+        sm: "h-control-sm px-2.5 text-mg-sm",
+        md: "h-control px-3 text-mg-base",
         icon: "size-control p-0",
         "icon-sm": "size-control-sm p-0",
       },

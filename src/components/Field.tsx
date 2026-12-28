@@ -18,7 +18,7 @@ export function FieldMessage({
 }: FieldMessageProps) {
   if (error) {
     return (
-      <p id={id} role="alert" className={cn("mt-1 text-[12px] leading-4 text-mg-err", className)}>
+      <p id={id} role="alert" className={cn("mt-1 text-mg-sm leading-4 text-mg-err", className)}>
         {error}
       </p>
     );
@@ -28,8 +28,8 @@ export function FieldMessage({
       <p
         id={id}
         className={cn(
-          "mt-1 text-[12px] leading-4",
-          invalid ? "text-mg-err" : "text-mg-ink-3",
+          "mt-1 text-mg-sm leading-4",
+          invalid ? "text-mg-err" : "text-mg-ink-muted",
           className,
         )}
       >

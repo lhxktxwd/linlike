@@ -35,12 +35,25 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  /* --- Font sizes (spec base 13px; muted tertiary text meets WCAG AA) --- */
+  --text-mg-2xs: 10.5px;
+  --text-mg-xs: 11px;
+  --text-mg-xs-plus: 11.5px;
+  --text-mg-sm: 12px;
+  --text-mg-sm-plus: 12.5px;
+  --text-mg-base: 13px;
+  --text-mg-md: 14px;
+  --text-mg-lg: 16px;
+
   /* --- Radii --- */
   --radius-control: 6px;
   --radius-control-lg: 8px;
   --radius-canvas: 10px;
   --radius-float: 12px;
   --radius-pill: 9999px;
+  --radius-mg-xs: 4px;
+  --radius-mg-sm: 5px;
+  --radius-mg-brand: 7px;
 
   /* --- Elevation / Shadows --- */
   --shadow-mg-xs: 0 1px 2px rgba(17, 19, 24, 0.04);
@@ -54,21 +67,49 @@
   --spacing-row: 38px;
   --spacing-control: 30px;
   --spacing-control-sm: 28px;
+  --spacing-mg-6: 6px;
+  --spacing-mg-8: 8px;
+  --spacing-mg-10: 10px;
+  --spacing-mg-12: 12px;
+  --spacing-mg-14: 14px;
+  --spacing-mg-16: 16px;
+  --spacing-mg-18: 18px;
+  --spacing-mg-26: 26px;
+  --spacing-mg-32: 32px;
+  --spacing-mg-36: 36px;
+  --spacing-mg-64: 64px;
+  --spacing-mg-72: 72px;
+  --spacing-mg-176: 176px;
+  --spacing-mg-210: 210px;
+  --spacing-mg-240: 240px;
+  --spacing-mg-260: 260px;
+  --spacing-mg-360: 360px;
+  --spacing-mg-420: 420px;
+  --spacing-mg-440: 440px;
+  --spacing-mg-446: 446px;
+  --spacing-mg-540: 540px;
+  --spacing-mg-560: 560px;
+
+  /* --- Motion durations --- */
+  --duration-mg-fast: 100ms;
+  --duration-mg-float: 170ms;
 
   /* --- Extended semantic tokens derived from the specification --- */
   --color-mg-overlay: rgba(17, 19, 24, 0.18);
+  /* AA-compliant muted text (#5F6673: 5.78 on #FFFFFF, 5.30 on #F4F5F7, 5.53 on #F9FAFB). */
+  --color-mg-ink-muted: #5F6673;
   --animate-mg-duration: 170ms;
 }
 
 @layer base {
   :root {
     color-scheme: light;
-    font-size: 16px;
+    font-size: 100%;
   }
 
   body {
     font-family: var(--font-sans);
-    font-size: 13px;
+    font-size: var(--text-mg-base);
     line-height: 1.5;
     color: var(--color-mg-ink);
     background-color: var(--color-mg-shell);
@@ -140,7 +181,7 @@
 @keyframes mg-float-in {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.985);
+    transform: translateY(var(--spacing-mg-8)) scale(0.985);
   }
   to {
     opacity: 1;
@@ -155,42 +196,42 @@
   }
   to {
     opacity: 0;
-    transform: translateY(8px) scale(0.985);
+    transform: translateY(var(--spacing-mg-8)) scale(0.985);
   }
 }
 
 @utility mg-transition {
   transition-property: background-color, color, border-color;
-  transition-duration: 100ms;
+  transition-duration: var(--duration-mg-fast);
   transition-timing-function: ease;
 }
 
 @utility mg-switch-thumb {
-  transition: transform 100ms ease;
+  transition: transform var(--duration-mg-fast) ease;
 }
 
 .mg-overlay[data-state="open"] {
-  animation: mg-overlay-in 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: mg-overlay-in var(--duration-mg-float) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .mg-overlay[data-state="closed"] {
-  animation: mg-overlay-out 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: mg-overlay-out var(--duration-mg-float) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .mg-drawer-panel[data-state="open"] {
-  animation: mg-drawer-in 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: mg-drawer-in var(--duration-mg-float) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .mg-drawer-panel[data-state="closed"] {
-  animation: mg-drawer-out 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: mg-drawer-out var(--duration-mg-float) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .mg-float[data-state="open"] {
-  animation: mg-float-in 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: mg-float-in var(--duration-mg-float) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .mg-float[data-state="closed"] {
-  animation: mg-float-out 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: mg-float-out var(--duration-mg-float) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -68,7 +68,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         <label
           htmlFor={inputId}
           className={cn(
-            "group inline-flex items-start gap-2 text-[13px] leading-5 text-mg-ink",
+            "group inline-flex items-start gap-2 text-mg-base leading-5 text-mg-ink",
             disabled ? "cursor-not-allowed opacity-45" : "cursor-pointer",
           )}
         >
@@ -94,13 +94,13 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             <span
               aria-hidden="true"
               className={cn(
-                "mg-transition pointer-events-none flex size-3.5 items-center justify-center rounded-[4px] border",
+                "mg-transition pointer-events-none flex size-3.5 items-center justify-center rounded-mg-xs border",
                 "peer-focus-visible:ring-2 peer-focus-visible:ring-mg-focus peer-focus-visible:ring-offset-1 peer-focus-visible:ring-offset-mg-surface",
                 isChecked || indeterminate
                   ? "border-mg-primary bg-mg-primary text-mg-primary-fg"
-                  : "border-mg-line-strong bg-mg-surface text-transparent hover:border-mg-ink-3",
+                  : "border-mg-line-strong bg-mg-surface text-transparent hover:border-mg-ink-muted",
                 isInvalid && "border-mg-err",
-                "group-hover:border-mg-ink-3",
+                "group-hover:border-mg-ink-muted",
               )}
             >
               {indeterminate ? (
@@ -122,7 +122,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             <span className="flex min-w-0 flex-col">
               {label ? <span className="select-none">{label}</span> : null}
               {description ? (
-                <span id={descriptionId} className="text-[12px] leading-4 text-mg-ink-3">
+                <span id={descriptionId} className="text-mg-sm leading-4 text-mg-ink-muted">
                   {description}
                 </span>
               ) : null}

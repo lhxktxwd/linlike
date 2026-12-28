@@ -33,7 +33,7 @@ export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(
         <div className="flex min-w-0 items-center gap-2">
           {leading ? <span className="flex shrink-0 items-center">{leading}</span> : null}
           {breadcrumbs && breadcrumbs.length > 0 ? (
-            <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1">
+            <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5">
               {breadcrumbs.map((item, index) => {
                 const isLast = index === breadcrumbs.length - 1 || item.current;
                 return (
@@ -50,7 +50,7 @@ export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(
                       <a
                         href={item.href}
                         onClick={item.onClick}
-                        className="truncate rounded-[4px] text-[13px] text-mg-ink-2 hover:text-mg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
+                        className="truncate rounded-mg-xs text-mg-sm-plus text-mg-ink-2 hover:text-mg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
                       >
                         {item.label}
                       </a>
@@ -58,7 +58,7 @@ export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(
                       <button
                         type="button"
                         onClick={item.onClick}
-                        className="mg-transition truncate rounded-[4px] text-[13px] text-mg-ink-2 hover:text-mg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
+                        className="mg-transition truncate rounded-mg-xs text-mg-sm-plus text-mg-ink-2 hover:text-mg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-focus"
                       >
                         {item.label}
                       </button>
@@ -66,7 +66,7 @@ export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(
                       <span
                         aria-current={isLast ? "page" : undefined}
                         className={cn(
-                          "truncate text-[13px]",
+                          "truncate text-mg-sm-plus",
                           isLast ? "font-medium text-mg-ink" : "text-mg-ink-2",
                         )}
                       >
@@ -78,7 +78,7 @@ export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(
               })}
             </nav>
           ) : title ? (
-            <span className="truncate text-[13px] font-medium text-mg-ink">{title}</span>
+            <span className="truncate text-mg-sm-plus font-medium text-mg-ink">{title}</span>
           ) : null}
         </div>
         {actions ? <div className="flex shrink-0 items-center gap-1.5">{actions}</div> : null}
