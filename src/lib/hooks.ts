@@ -249,6 +249,21 @@ export function useClickOutside(
   }, [active, ...refs]);
 }
 
+function getScrollableAncestors(element: HTMLElement): HTMLElement[] {
+  const ancestors: HTMLElement[] = [];
+  let current = element.parentElement;
+  while (current && current !== document.body) {
+    const style = window.getComputedStyle(current);
+    if (/(auto|scroll|overlay)/.test(style.overflowY)) {
+      ancestors.push(current);
+    } else if (/(auto|scroll|overlay)/.test(style.overflowX)) {
+      ancestors.push(current);
+    }
+    current = current.parentElement;
+  }
+  return ancestors;
+}
+
 export function useAnchoredPosition(
   open: boolean,
   anchorRef: RefObject<HTMLElement | null>,
@@ -257,21 +272,72 @@ export function useAnchoredPosition(
     placement?: Placement;
     offset?: number;
     matchWidth?: boolean;
+    flip?: boolean;
+    onAnchorOutOfView?: () => void;
   } = {},
 ): CSSProperties {
-  const { placement = "bottom-start", offset = 4, matchWidth = false } = options;
-  const [style, setStyle] = useState<CSSProperties>({
+  const {
+    placement = "bottom-start",
+    offset = 4,
+    matchWidth = false,
+    flip = true,
+    onAnchorOutOfView,
+  } = options;
+  const initialStyle: CSSProperties = {
     position: "fixed",
     top: 0,
     left: 0,
     visibility: "hidden",
     zIndex: 70,
-  });
+  };
+  const styleRef = useRef<CSSProperties>(initialStyle);
+  const outOfViewRef = useRef(false);
+  const outOfViewCallbackRef = useRef(onAnchorOutOfView);
+  outOfViewCallbackRef.current = onAnchorOutOfView;
+
+  if (!open) {
+    styleRef.current = initialStyle;
+    outOfViewRef.current = false;
+  }
 
   useIsomorphicLayoutEffect(() => {
     if (!open) return;
     const anchor = anchorRef.current;
     if (!anchor) return;
+
+    const scrollableAncestors = getScrollableAncestors(anchor);
+
+    const isAnchorVisible = (): boolean => {
+      const anchorRect = anchor.getBoundingClientRect();
+      if (anchorRect.width === 0 || anchorRect.height === 0) return true;
+      const viewport = {
+        top: 0,
+        right: window.innerWidth,
+        bottom: window.innerHeight,
+        left: 0,
+      };
+      if (
+        anchorRect.bottom <= viewport.top ||
+        anchorRect.top >= viewport.bottom ||
+        anchorRect.right <= viewport.left ||
+        anchorRect.left >= viewport.right
+      ) {
+        return false;
+      }
+      for (const ancestor of scrollableAncestors) {
+        const rect = ancestor.getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) continue;
+        if (
+          anchorRect.bottom <= rect.top ||
+          anchorRect.top >= rect.bottom ||
+          anchorRect.right <= rect.left ||
+          anchorRect.left >= rect.right
+        ) {
+          return false;
+        }
+      }
+      return true;
+    };
 
     const update = () => {
       const floating = floatingRef.current;
@@ -304,6 +370,23 @@ export function useAnchoredPosition(
 
       const viewportWidth = window.innerWidth;
       const viewportHeight = window.innerHeight;
+      const fitsBelow = top + floatingRect.height <= viewportHeight - margin;
+      const fitsAbove = anchorRect.top - offset - floatingRect.height >= margin;
+      const isBottomPlacement =
+        placement === "bottom-start" ||
+        placement === "bottom-end" ||
+        placement === "bottom";
+      const isTopPlacement =
+        placement === "top-start" ||
+        placement === "top-end" ||
+        placement === "top";
+
+      if (flip && isBottomPlacement && !fitsBelow && fitsAbove) {
+        top = anchorRect.top - offset - floatingRect.height;
+      } else if (flip && isTopPlacement && top < margin) {
+        top = anchorRect.bottom + offset;
+      }
+
       left = Math.min(
         Math.max(margin, left),
         Math.max(margin, viewportWidth - floatingRect.width - margin),
@@ -313,33 +396,71 @@ export function useAnchoredPosition(
         Math.max(margin, viewportHeight - floatingRect.height - margin),
       );
 
-      setStyle({
+      const nextStyle: CSSProperties = {
         position: "fixed",
         top,
         left,
         width: matchWidth ? anchorRect.width : undefined,
         visibility: "visible",
         zIndex: 70,
-      });
+      };
+
+      styleRef.current = nextStyle;
+      floating.style.position = "fixed";
+      floating.style.top = `${top}px`;
+      floating.style.left = `${left}px`;
+      floating.style.zIndex = "70";
+      floating.style.visibility = "visible";
+      if (matchWidth) {
+        floating.style.width = `${anchorRect.width}px`;
+      } else {
+        floating.style.removeProperty("width");
+      }
+
+      const visible = isAnchorVisible();
+      if (!visible) {
+        if (!outOfViewRef.current) {
+          outOfViewRef.current = true;
+          outOfViewCallbackRef.current?.();
+        }
+      } else {
+        outOfViewRef.current = false;
+      }
     };
 
     update();
+    for (const ancestor of scrollableAncestors) {
+      ancestor.addEventListener("scroll", update, { passive: true });
+    }
+    document.addEventListener("scroll", update, {
+      capture: true,
+      passive: true,
+    });
     window.addEventListener("resize", update);
-    window.addEventListener("scroll", update, true);
+    window.visualViewport?.addEventListener("resize", update);
+    window.visualViewport?.addEventListener("scroll", update);
 
     let observer: ResizeObserver | undefined;
     if (typeof ResizeObserver !== "undefined") {
       observer = new ResizeObserver(update);
       observer.observe(anchor);
+      for (const ancestor of scrollableAncestors) {
+        observer.observe(ancestor);
+      }
       if (floatingRef.current) observer.observe(floatingRef.current);
     }
 
     return () => {
+      for (const ancestor of scrollableAncestors) {
+        ancestor.removeEventListener("scroll", update);
+      }
+      document.removeEventListener("scroll", update, true);
       window.removeEventListener("resize", update);
-      window.removeEventListener("scroll", update, true);
+      window.visualViewport?.removeEventListener("resize", update);
+      window.visualViewport?.removeEventListener("scroll", update);
       observer?.disconnect();
     };
-  }, [open, anchorRef, floatingRef, placement, offset, matchWidth]);
+  }, [open, anchorRef, floatingRef, placement, offset, matchWidth, flip]);
 
-  return style;
+  return styleRef.current;
 }

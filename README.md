@@ -105,7 +105,7 @@ through `cn()` (CVA + clsx + tailwind-merge).
 **Tier 0 — Primitives**
 
 - `Button` — `primary`, `secondary`, `ghost`, `danger`; `sm` (28px), `md` (30px), `icon`, `icon-sm`
-- `Input`, `Textarea`, `Select` — 30px controls, invalid state, inline 12px validation text
+- `Input`, `Textarea`, `Select` — 30px controls, invalid state, inline 12px validation text; `Select` uses a non-searchable custom listbox matching `Combobox`
 - `Combobox` — searchable listbox with arrow-key navigation and checkmark selection
 - `Checkbox`, `Switch` — graphite-black checked state, indeterminate checkbox
 - `StatusDot`, `Badge` — `ok` / `warn` / `info` / `err` / `neutral`; dots and neutral chips only

@@ -1,5 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { act } from "react";
 import { describe, expect, it, vi } from "vitest";
 import {
   Badge,
@@ -10,6 +11,7 @@ import {
   StatusDot,
   Switch,
 } from "../src";
+import { mockRect, rect } from "./floatingTestUtils";
 
 describe("Badge", () => {
   it("renders the neutral soft badge without a dot by default", () => {
@@ -197,7 +199,7 @@ describe("Kbd", () => {
 });
 
 describe("Select", () => {
-  it("renders options and reports changes", async () => {
+  it("opens a custom listbox, selects an option, and reports changes", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     render(
@@ -208,10 +210,31 @@ describe("Select", () => {
     );
 
     const select = screen.getByRole("combobox", { name: "Region" });
+    expect(select.tagName).toBe("BUTTON");
+    expect(select).toHaveAttribute("aria-haspopup", "listbox");
+    expect(select).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+
+    await user.click(select);
+    expect(select).toHaveAttribute("aria-expanded", "true");
+    const listbox = screen.getByRole("listbox", { name: "Region" });
+    expect(select).toHaveAttribute("aria-controls", listbox.id);
     expect(screen.getAllByRole("option")).toHaveLength(2);
-    await user.selectOptions(select, "eu-west");
-    expect(select).toHaveValue("eu-west");
+
+    const selected = screen.getByRole("option", { name: "US East" });
+    const next = screen.getByRole("option", { name: "EU West" });
+    expect(selected).toHaveAttribute("aria-selected", "true");
+    expect(selected.querySelector("svg")).toBeInTheDocument();
+    expect(next).toHaveAttribute("aria-selected", "false");
+
+    await user.click(next);
+    expect(select).toHaveTextContent("EU West");
     expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange.mock.calls[0]?.[0]?.target.value).toBe("eu-west");
+    await waitFor(() => {
+      expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    });
+    expect(select).toHaveFocus();
   });
 
   it("exposes invalid and hint semantics", () => {
@@ -240,11 +263,13 @@ describe("Select", () => {
 
     const select = screen.getByRole("combobox", { name: "Environment" });
     expect(select).toBeDisabled();
-    await user.selectOptions(select, "dev");
-    expect(select).toHaveValue("prod");
+    await user.click(select);
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    expect(select).toHaveTextContent("Production");
   });
 
-  it("renders a muted placeholder option and keeps label association", () => {
+  it("renders a muted placeholder option and keeps label association", async () => {
+    const user = userEvent.setup();
     render(
       <>
         <label htmlFor="environment">Environment</label>
@@ -256,26 +281,87 @@ describe("Select", () => {
     );
 
     const select = screen.getByRole("combobox", { name: "Environment" });
-    expect(select).toHaveValue("");
+    expect(select).toHaveTextContent("Select environment");
     expect(select).toHaveAttribute("data-placeholder", "true");
-    expect(select).toHaveClass("mg-select");
-    expect(screen.getByRole("option", { name: "Select environment" })).toBeDisabled();
+    expect(select.firstElementChild).toHaveClass("text-mg-ink-muted");
+
+    await user.click(select);
+    expect(
+      screen.getByRole("option", { name: "Select environment" }),
+    ).toHaveAttribute("aria-disabled", "true");
   });
 
-  it("is keyboard focusable like the native control", async () => {
+  it("supports Enter, Space, arrows, Home/End, and Escape", async () => {
     const user = userEvent.setup();
     render(
       <Select aria-label="Environment" defaultValue="production">
         <option value="production">Production</option>
         <option value="staging">Staging</option>
+        <option value="preview">Preview</option>
       </Select>,
     );
 
+    const select = screen.getByRole("combobox", { name: "Environment" });
     await user.tab();
-    expect(screen.getByRole("combobox", { name: "Environment" })).toHaveFocus();
+    expect(select).toHaveFocus();
+
+    await user.keyboard("{Enter}");
+    expect(select).toHaveAttribute("aria-expanded", "true");
+    expect(select).toHaveFocus();
+
+    const selected = screen.getByRole("option", { name: "Production" });
+    const staging = screen.getByRole("option", { name: "Staging" });
+    const preview = screen.getByRole("option", { name: "Preview" });
+    expect(select).toHaveAttribute("aria-activedescendant", selected.id);
+
+    await user.keyboard("{ArrowDown}");
+    expect(select).toHaveAttribute("aria-activedescendant", staging.id);
+    await user.keyboard("{End}");
+    expect(select).toHaveAttribute("aria-activedescendant", preview.id);
+    await user.keyboard("{Home}");
+    expect(select).toHaveAttribute("aria-activedescendant", selected.id);
+    await user.keyboard("{ArrowDown}{Enter}");
+
+    expect(select).toHaveTextContent("Staging");
+    expect(select).toHaveAttribute("aria-expanded", "false");
+    await waitFor(() => {
+      expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    });
+
+    await user.keyboard(" ");
+    expect(select).toHaveAttribute("aria-expanded", "true");
+    await user.keyboard("{Escape}");
+    expect(select).toHaveAttribute("aria-expanded", "false");
+    expect(select).toHaveFocus();
   });
 
-  it("shares trigger tokens with Combobox", () => {
+  it("closes on Tab and moves focus to the next control", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Select aria-label="Environment" defaultValue="production">
+          <option value="production">Production</option>
+          <option value="staging">Staging</option>
+        </Select>
+        <button type="button">After select</button>
+      </>,
+    );
+
+    const select = screen.getByRole("combobox", { name: "Environment" });
+    await user.tab();
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+
+    await user.keyboard("{Tab}");
+    expect(screen.getByRole("button", { name: "After select" })).toHaveFocus();
+    expect(select).toHaveAttribute("aria-expanded", "false");
+    await waitFor(() => {
+      expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    });
+  });
+
+  it("shares trigger and floating tokens with Combobox", async () => {
+    const user = userEvent.setup();
     render(
       <>
         <Select aria-label="Environment" defaultValue="production">
@@ -303,5 +389,116 @@ describe("Select", () => {
       expect(select).toHaveClass(token);
       expect(combobox).toHaveClass(token);
     }
+
+    await user.click(select);
+    const selectListbox = screen.getByRole("listbox", { name: "Environment" });
+    const selectSurface = selectListbox.closest(".mg-float");
+    const selectOption = screen.getByRole("option", { name: "Production" });
+    const selectOptionClasses = Array.from(selectOption.classList);
+    expect(selectSurface).toHaveClass(
+      "rounded-control-lg",
+      "bg-mg-surface",
+      "shadow-mg-pod",
+    );
+    await user.keyboard("{Escape}");
+    await waitFor(() => {
+      expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    });
+
+    await user.click(combobox);
+    const comboboxListbox = screen.getByRole("listbox", { name: "Runtime" });
+    const comboboxSurface = comboboxListbox.closest(".mg-float");
+    const comboboxOption = screen.getByRole("option", { name: "Node 24" });
+    for (const surface of [selectSurface, comboboxSurface]) {
+      expect(surface).toHaveClass(
+        "rounded-control-lg",
+        "bg-mg-surface",
+        "shadow-mg-pod",
+      );
+    }
+    for (const token of [
+      "min-h-7",
+      "rounded-control",
+      "px-2",
+      "py-1",
+      "text-mg-base",
+      "bg-mg-shell-hover",
+      "text-mg-ink",
+      "font-medium",
+    ]) {
+      expect(selectOptionClasses).toContain(token);
+      expect(comboboxOption).toHaveClass(token);
+    }
+  });
+
+  it("stays aligned when a nested scroll container moves", async () => {
+    const user = userEvent.setup();
+    let scrollTop = 0;
+    render(
+      <div data-testid="scroller" style={{ overflowY: "auto", height: 120 }}>
+        <Select aria-label="Environment" defaultValue="production">
+          <option value="production">Production</option>
+          <option value="staging">Staging</option>
+        </Select>
+      </div>,
+    );
+
+    const select = screen.getByRole("combobox", { name: "Environment" });
+    const scroller = screen.getByTestId("scroller");
+    await user.click(select);
+    const listbox = screen.getByRole("listbox", { name: "Environment" });
+    const surface = listbox.closest<HTMLElement>(".mg-float");
+    expect(surface).not.toBeNull();
+
+    mockRect(select, () =>
+      rect({ top: 200 - scrollTop, left: 10, width: 200, height: 30 }),
+    );
+    mockRect(surface!, () => rect({ top: 0, width: 200, height: 160 }));
+
+    scrollTop = 40;
+    scroller.scrollTop = scrollTop;
+    scroller.dispatchEvent(new Event("scroll"));
+
+    expect(surface!.style.top).toBe("194px");
+    expect(surface!.style.width).toBe("200px");
+  });
+
+  it("closes when its anchor is clipped by a scroll container", async () => {
+    const user = userEvent.setup();
+    let scrollTop = 0;
+    render(
+      <div data-testid="scroller" style={{ overflowY: "auto", height: 120 }}>
+        <Select aria-label="Environment" defaultValue="production">
+          <option value="production">Production</option>
+          <option value="staging">Staging</option>
+        </Select>
+      </div>,
+    );
+
+    const select = screen.getByRole("combobox", { name: "Environment" });
+    const scroller = screen.getByTestId("scroller");
+    await user.click(select);
+    const listbox = screen.getByRole("listbox", { name: "Environment" });
+    const surface = listbox.closest<HTMLElement>(".mg-float");
+    expect(surface).not.toBeNull();
+
+    mockRect(scroller, () =>
+      rect({ top: 40, left: 0, width: 300, height: 160 }),
+    );
+    mockRect(select, () =>
+      rect({ top: 100 - scrollTop, left: 10, width: 200, height: 30 }),
+    );
+    mockRect(surface!, () => rect({ top: 0, width: 200, height: 160 }));
+
+    act(() => {
+      scrollTop = 120;
+      scroller.scrollTop = scrollTop;
+      scroller.dispatchEvent(new Event("scroll"));
+    });
+
+    await waitFor(() => {
+      expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    });
+    expect(select).toHaveAttribute("aria-expanded", "false");
   });
 });

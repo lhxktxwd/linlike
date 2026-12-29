@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { Combobox, type ComboboxOption } from "../src";
+import { mockRect, rect } from "./floatingTestUtils";
 
 const options: ComboboxOption[] = [
   { value: "node", label: "Node 24", description: "Bun runtime" },
@@ -56,5 +57,34 @@ describe("Combobox", () => {
     await waitFor(() => {
       expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
     });
+  });
+
+  it("stays aligned when a nested scroll container moves", async () => {
+    const user = userEvent.setup();
+    let scrollTop = 0;
+    render(
+      <div data-testid="scroller" style={{ overflowY: "auto", height: 120 }}>
+        <Harness />
+      </div>,
+    );
+
+    const trigger = screen.getByRole("combobox", { name: "Runtime" });
+    const scroller = screen.getByTestId("scroller");
+    await user.click(trigger);
+    const listbox = await screen.findByRole("listbox");
+    const surface = listbox.closest<HTMLElement>(".mg-float");
+    expect(surface).not.toBeNull();
+
+    mockRect(trigger, () =>
+      rect({ top: 200 - scrollTop, left: 10, width: 200, height: 30 }),
+    );
+    mockRect(surface!, () => rect({ top: 0, width: 200, height: 160 }));
+
+    scrollTop = 40;
+    scroller.scrollTop = scrollTop;
+    scroller.dispatchEvent(new Event("scroll"));
+
+    expect(surface!.style.top).toBe("194px");
+    expect(surface!.style.width).toBe("200px");
   });
 });

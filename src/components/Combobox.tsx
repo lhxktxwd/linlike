@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import {
   forwardRef,
   useEffect,
@@ -11,14 +11,17 @@ import {
 } from "react";
 import { cn } from "../lib/cn";
 import {
-  useAnchoredPosition,
   useClickOutside,
   useEscapeKey,
   useMergedRef,
-  usePresence,
 } from "../lib/hooks";
-import { Portal } from "../lib/Portal";
 import { FieldMessage } from "./Field";
+import {
+  ListboxOption,
+  ListboxPanel,
+  ListboxSurface,
+  useListboxPopover,
+} from "./Listbox";
 
 export interface ComboboxOption {
   value: string;
@@ -97,12 +100,16 @@ export const Combobox = forwardRef<HTMLButtonElement, ComboboxProps>(
     const searchRef = useRef<HTMLInputElement>(null);
     const listRef = useRef<HTMLDivElement>(null);
     const mergedTriggerRef = useMergedRef(ref, triggerRef);
-    const { mounted, state } = usePresence(open);
-    const style = useAnchoredPosition(mounted, triggerRef, floatingRef, {
-      placement: "bottom-start",
-      offset: 4,
-      matchWidth: true,
-    });
+    const close = (restoreFocus = true) => {
+      setOpen(false);
+      if (restoreFocus) triggerRef.current?.focus({ preventScroll: true });
+    };
+    const { mounted, state, style } = useListboxPopover(
+      open,
+      triggerRef,
+      floatingRef,
+      { onAnchorOutOfView: () => close(false) },
+    );
 
     const filtered = useMemo(() => {
       const needle = query.trim().toLowerCase();
@@ -140,11 +147,6 @@ export const Combobox = forwardRef<HTMLButtonElement, ComboboxProps>(
         active.scrollIntoView({ block: "nearest" });
       }
     }, [activeIndex, open]);
-
-    const close = (restoreFocus = true) => {
-      setOpen(false);
-      if (restoreFocus) triggerRef.current?.focus({ preventScroll: true });
-    };
 
     useEscapeKey(open, () => close(true));
     useClickOutside(open, () => close(false), triggerRef, floatingRef);
@@ -243,91 +245,66 @@ export const Combobox = forwardRef<HTMLButtonElement, ComboboxProps>(
         <FieldMessage id={messageId} invalid={isInvalid} error={error} hint={hint} />
 
         {mounted ? (
-          <Portal>
-            <div
-              ref={floatingRef}
-              data-state={state}
-              style={style}
-              className="mg-float rounded-control-lg bg-mg-surface shadow-mg-pod"
-            >
-              <div className="flex h-8 items-center gap-2 border-b border-mg-line px-2.5">
-                <Search size={14} strokeWidth={1.6} aria-hidden="true" className="text-mg-ink-muted" />
-                <input
-                  ref={searchRef}
-                  type="text"
-                  role="combobox"
-                  aria-label="Search options"
-                  aria-expanded="true"
-                  aria-controls={listboxId}
-                  aria-autocomplete="list"
-                  aria-activedescendant={
-                    activeIndex >= 0 ? `${listboxId}-option-${activeIndex}` : undefined
-                  }
-                  value={query}
-                  onChange={(event) => {
-                    setQuery(event.target.value);
-                    setActiveIndex(0);
-                  }}
-                  onKeyDown={handleSearchKeyDown}
-                  placeholder={searchPlaceholder}
-                  className="h-full flex-1 bg-transparent text-mg-base text-mg-ink placeholder:text-mg-ink-muted focus:outline-none"
-                />
-              </div>
-              <div
-                ref={listRef}
-                id={listboxId}
-                role="listbox"
-                aria-label={ariaLabel ?? "Options"}
-                className="max-h-mg-240 overflow-y-auto p-1"
-              >
-                {filtered.length === 0 ? (
-                  <p className="px-2 py-4 text-center text-mg-sm text-mg-ink-muted">
-                    {emptyMessage}
-                  </p>
-                ) : (
-                  filtered.map((option, index) => {
-                    const isSelected = option.value === selectedValue;
-                    const isActive = index === activeIndex;
-                    return (
-                      <div
-                        key={option.value}
-                        id={`${listboxId}-option-${index}`}
-                        data-option-index={index}
-                        role="option"
-                        aria-selected={isSelected}
-                        aria-disabled={option.disabled || undefined}
-                        onMouseEnter={() => !option.disabled && setActiveIndex(index)}
-                        onMouseDown={(event) => event.preventDefault()}
-                        onClick={() => commit(option)}
-                        className={cn(
-                          "mg-transition flex min-h-7 cursor-pointer items-center gap-2 rounded-control px-2 py-1 text-mg-base",
-                          isActive ? "bg-mg-shell-hover" : "bg-transparent",
-                          option.disabled
-                            ? "cursor-not-allowed opacity-45"
-                            : "text-mg-ink",
-                          isSelected && "font-medium",
-                        )}
-                      >
-                        <span className="flex w-3.5 shrink-0 items-center justify-center text-mg-ink">
-                          {isSelected ? (
-                            <Check size={13} strokeWidth={1.8} aria-hidden="true" />
-                          ) : null}
-                        </span>
-                        <span className="flex min-w-0 flex-col">
-                          <span className="truncate">{option.label}</span>
-                          {option.description ? (
-                            <span className="truncate text-mg-sm leading-4 text-mg-ink-muted">
-                              {option.description}
-                            </span>
-                          ) : null}
-                        </span>
-                      </div>
-                    );
-                  })
-                )}
-              </div>
+          <ListboxSurface
+            floatingRef={floatingRef}
+            state={state}
+            style={style}
+          >
+            <div className="flex h-8 items-center gap-2 border-b border-mg-line px-2.5">
+              <Search
+                size={14}
+                strokeWidth={1.6}
+                aria-hidden="true"
+                className="text-mg-ink-muted"
+              />
+              <input
+                ref={searchRef}
+                type="text"
+                role="combobox"
+                aria-label="Search options"
+                aria-expanded="true"
+                aria-controls={listboxId}
+                aria-autocomplete="list"
+                aria-activedescendant={
+                  activeIndex >= 0 ? `${listboxId}-option-${activeIndex}` : undefined
+                }
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setActiveIndex(0);
+                }}
+                onKeyDown={handleSearchKeyDown}
+                placeholder={searchPlaceholder}
+                className="h-full flex-1 bg-transparent text-mg-base text-mg-ink placeholder:text-mg-ink-muted focus:outline-none"
+              />
             </div>
-          </Portal>
+            <ListboxPanel
+              listRef={listRef}
+              id={listboxId}
+              label={ariaLabel ?? "Options"}
+            >
+              {filtered.length === 0 ? (
+                <p className="px-2 py-4 text-center text-mg-sm text-mg-ink-muted">
+                  {emptyMessage}
+                </p>
+              ) : (
+                filtered.map((option, index) => (
+                  <ListboxOption
+                    key={option.value}
+                    id={`${listboxId}-option-${index}`}
+                    index={index}
+                    label={option.label}
+                    description={option.description}
+                    selected={option.value === selectedValue}
+                    active={index === activeIndex}
+                    disabled={option.disabled}
+                    onActivate={() => setActiveIndex(index)}
+                    onSelect={() => commit(option)}
+                  />
+                ))
+              )}
+            </ListboxPanel>
+          </ListboxSurface>
         ) : null}
       </div>
     );

@@ -64,10 +64,19 @@ export function DropdownMenu({
   const anchorRef = useRef<HTMLSpanElement>(null);
   const floatingRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
+  const close = (restoreFocus = true) => {
+    setOpen(false);
+    if (restoreFocus) {
+      anchorRef.current
+        ?.querySelector<HTMLElement>("button,a,[tabindex]")
+        ?.focus({ preventScroll: true });
+    }
+  };
   const { mounted, state } = usePresence(open);
   const style = useAnchoredPosition(mounted, anchorRef, floatingRef, {
     placement: align === "end" ? "bottom-end" : "bottom-start",
     offset: 4,
+    onAnchorOutOfView: () => close(false),
   });
 
   const enabledIndexes = items
@@ -84,15 +93,6 @@ export function DropdownMenu({
     // Only reset when opening; item identity is stable for a given menu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
-
-  const close = (restoreFocus = true) => {
-    setOpen(false);
-    if (restoreFocus) {
-      anchorRef.current
-        ?.querySelector<HTMLElement>("button,a,[tabindex]")
-        ?.focus({ preventScroll: true });
-    }
-  };
 
   useEscapeKey(open, () => close(true));
   useClickOutside(open, () => close(false), anchorRef, floatingRef);

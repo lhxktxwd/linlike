@@ -141,25 +141,6 @@
   }
 }
 
-/*
- * Native <select> parity with Combobox: the placeholder option and the option
- * list inherit the same surface/ink tokens. Keeping the native element
- * preserves form semantics, label association, and platform keyboard handling.
- */
-.mg-select:has(option[value=""]:checked),
-.mg-select[data-placeholder="true"] {
-  color: var(--color-mg-ink-muted);
-}
-
-.mg-select option {
-  background-color: var(--color-mg-surface);
-  color: var(--color-mg-ink);
-}
-
-.mg-select option:disabled {
-  color: var(--color-mg-ink-muted);
-}
-
 @keyframes mg-overlay-in {
   from {
     opacity: 0;

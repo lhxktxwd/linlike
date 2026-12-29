@@ -1,7 +1,9 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { act } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { Button, DropdownMenu, type DropdownMenuItem } from "../src";
+import { mockRect, rect } from "./floatingTestUtils";
 
 const items: DropdownMenuItem[] = [
   { id: "edit", label: "Edit", shortcut: "E" },
@@ -104,5 +106,69 @@ describe("DropdownMenu", () => {
       "focus-visible:ring-mg-focus",
     );
     expect(screen.getByText("E").tagName).toBe("KBD");
+  });
+
+  it("follows nested scroll containers immediately", async () => {
+    const user = userEvent.setup();
+    let scrollTop = 0;
+    render(
+      <div data-testid="scroller" style={{ overflowY: "auto", height: 120 }}>
+        <DropdownMenu trigger={<Button>Actions</Button>} items={items} />
+      </div>,
+    );
+
+    const trigger = screen.getByRole("button", { name: "Actions" });
+    await user.click(trigger);
+    const menu = screen.getByRole("menu");
+    const anchor = trigger.parentElement;
+    const scroller = screen.getByTestId("scroller");
+    expect(anchor).not.toBeNull();
+
+    mockRect(anchor!, () =>
+      rect({ top: 200 - scrollTop, left: 10, width: 200, height: 30 }),
+    );
+    mockRect(menu, () => rect({ top: 0, width: 176, height: 120 }));
+
+    scrollTop = 40;
+    scroller.scrollTop = scrollTop;
+    scroller.dispatchEvent(new Event("scroll"));
+
+    expect(menu.style.top).toBe("194px");
+    expect(menu.style.left).toBe("34px");
+  });
+
+  it("closes when its anchor is clipped by a scroll container", async () => {
+    const user = userEvent.setup();
+    let scrollTop = 0;
+    render(
+      <div data-testid="scroller" style={{ overflowY: "auto", height: 120 }}>
+        <DropdownMenu trigger={<Button>Actions</Button>} items={items} />
+      </div>,
+    );
+
+    const trigger = screen.getByRole("button", { name: "Actions" });
+    await user.click(trigger);
+    const menu = screen.getByRole("menu");
+    const anchor = trigger.parentElement;
+    const scroller = screen.getByTestId("scroller");
+    expect(anchor).not.toBeNull();
+
+    mockRect(scroller, () =>
+      rect({ top: 40, left: 0, width: 300, height: 160 }),
+    );
+    mockRect(anchor!, () =>
+      rect({ top: 100 - scrollTop, left: 10, width: 200, height: 30 }),
+    );
+    mockRect(menu, () => rect({ top: 0, width: 176, height: 120 }));
+
+    act(() => {
+      scrollTop = 120;
+      scroller.scrollTop = scrollTop;
+      scroller.dispatchEvent(new Event("scroll"));
+    });
+
+    await waitFor(() => {
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    });
   });
 });
