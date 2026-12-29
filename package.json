@@ -28,6 +28,7 @@
     "build:lib": "vite build && node scripts/build-css.mjs",
     "build:demo": "vite build --config vite.demo.config.ts",
     "build": "npm run typecheck && npm run build:lib && npm run build:demo",
+    "prepare": "npm run build:lib",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
