@@ -187,10 +187,11 @@ export function ComponentsView() {
               </Select>
             </div>
             <div>
-              <label className="mb-1 block text-mg-sm font-medium text-mg-ink-2">
+              <label htmlFor="lab-runtime" className="mb-1 block text-mg-sm font-medium text-mg-ink-2">
                 Combobox (searchable)
               </label>
               <Combobox
+                id="lab-runtime"
                 aria-label="Runtime"
                 value={runtime}
                 onValueChange={setRuntime}

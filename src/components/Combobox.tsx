@@ -211,10 +211,10 @@ export const Combobox = forwardRef<HTMLButtonElement, ComboboxProps>(
             "h-control",
             size === "sm" && "h-control-sm",
             "hover:border-mg-line-strong",
-            "focus-visible:border-mg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-line-strong/25",
+            "focus:border-mg-ink focus:outline-none focus:ring-2 focus:ring-mg-line-strong/25",
             "disabled:cursor-not-allowed disabled:border-mg-line disabled:bg-mg-surface-subtle disabled:text-mg-ink-muted",
             isInvalid &&
-              "border-mg-err bg-mg-err-bg hover:border-mg-err focus-visible:border-mg-err focus-visible:ring-mg-err/20",
+              "border-mg-err bg-mg-err-bg hover:border-mg-err focus:border-mg-err focus:ring-mg-err/20",
             className,
           )}
         >

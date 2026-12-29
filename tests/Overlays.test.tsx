@@ -40,7 +40,9 @@ describe("Drawer", () => {
     expect(dialog).toHaveAttribute("aria-modal", "true");
     expect(dialog).toHaveStyle({ width: "460px" });
     expect(dialog).toHaveClass("max-w-full");
-    expect(screen.getByText("WRK-2048")).toHaveClass("font-mono", "tabular-nums");
+    const entityId = screen.getByText("WRK-2048");
+    expect(entityId).toHaveClass("font-mono", "tabular-nums", "shrink-0", "whitespace-nowrap", "leading-[1.5]");
+    expect(entityId).not.toHaveClass("truncate");
 
     await waitFor(() => {
       expect(dialog.contains(document.activeElement)).toBe(true);

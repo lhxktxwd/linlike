@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   Badge,
   Checkbox,
+  Combobox,
   Kbd,
   Select,
   StatusDot,
@@ -241,5 +242,66 @@ describe("Select", () => {
     expect(select).toBeDisabled();
     await user.selectOptions(select, "dev");
     expect(select).toHaveValue("prod");
+  });
+
+  it("renders a muted placeholder option and keeps label association", () => {
+    render(
+      <>
+        <label htmlFor="environment">Environment</label>
+        <Select id="environment" placeholder="Select environment">
+          <option value="production">Production</option>
+          <option value="staging">Staging</option>
+        </Select>
+      </>,
+    );
+
+    const select = screen.getByRole("combobox", { name: "Environment" });
+    expect(select).toHaveValue("");
+    expect(select).toHaveAttribute("data-placeholder", "true");
+    expect(select).toHaveClass("mg-select");
+    expect(screen.getByRole("option", { name: "Select environment" })).toBeDisabled();
+  });
+
+  it("is keyboard focusable like the native control", async () => {
+    const user = userEvent.setup();
+    render(
+      <Select aria-label="Environment" defaultValue="production">
+        <option value="production">Production</option>
+        <option value="staging">Staging</option>
+      </Select>,
+    );
+
+    await user.tab();
+    expect(screen.getByRole("combobox", { name: "Environment" })).toHaveFocus();
+  });
+
+  it("shares trigger tokens with Combobox", () => {
+    render(
+      <>
+        <Select aria-label="Environment" defaultValue="production">
+          <option value="production">Production</option>
+        </Select>
+        <Combobox
+          aria-label="Runtime"
+          value="node"
+          options={[{ value: "node", label: "Node 24" }]}
+        />
+      </>,
+    );
+
+    const select = screen.getByRole("combobox", { name: "Environment" });
+    const combobox = screen.getByRole("combobox", { name: "Runtime" });
+    for (const token of [
+      "h-control",
+      "rounded-control",
+      "border-mg-line-default",
+      "bg-mg-surface",
+      "text-mg-base",
+      "hover:border-mg-line-strong",
+      "focus:ring-mg-line-strong/25",
+    ]) {
+      expect(select).toHaveClass(token);
+      expect(combobox).toHaveClass(token);
+    }
   });
 });

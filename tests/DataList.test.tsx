@@ -55,6 +55,21 @@ describe("DataList", () => {
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 
+  it("reserves a usable minimum width so header labels cannot overlap", () => {
+    render(<Harness />);
+    const [headerRow] = screen.getAllByRole("row");
+
+    // 36px select column + 3 x 180px flexible minimums + 32px row padding.
+    expect(headerRow).toHaveStyle({ minWidth: "608px" });
+    expect(screen.getByRole("row", { name: /Checkout API/ })).toHaveStyle({
+      minWidth: "608px",
+    });
+
+    const idHeader = screen.getByRole("columnheader", { name: "ID" });
+    expect(idHeader).toHaveClass("overflow-hidden");
+    expect(screen.getByText("ID")).toHaveClass("truncate");
+  });
+
   it("supports multi-select and reveals the BatchBar with selected count", async () => {
     const user = userEvent.setup();
     const onAction = vi.fn();

@@ -46,21 +46,25 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       .filter(Boolean)
       .join(" ") || undefined;
 
-    const hasPlaceholder = Boolean(placeholder) && value === undefined;
+    const hasPlaceholder = Boolean(placeholder);
+    const showsPlaceholder =
+      hasPlaceholder &&
+      (value === "" || (value === undefined && (defaultValue === undefined || defaultValue === "")));
 
     return (
       <div className={cn("w-full", wrapperClassName)}>
         <div className="relative flex w-full items-center">
           <select
+            data-placeholder={showsPlaceholder || undefined}
             ref={ref}
             id={selectId}
             disabled={disabled}
             value={value}
-            defaultValue={hasPlaceholder ? "" : defaultValue}
+            defaultValue={hasPlaceholder && defaultValue === undefined ? "" : defaultValue}
             aria-invalid={isInvalid || undefined}
             aria-describedby={describedBy}
             className={cn(
-              "mg-transition h-control w-full appearance-none rounded-control border border-mg-line-default bg-mg-surface pl-2.5 pr-8 text-mg-base text-mg-ink",
+              "mg-select mg-transition h-control w-full appearance-none rounded-control border border-mg-line-default bg-mg-surface pl-2.5 pr-8 text-left text-mg-base text-mg-ink",
               "hover:border-mg-line-strong",
               "focus:border-mg-ink focus:outline-none focus:ring-2 focus:ring-mg-line-strong/25",
               "disabled:cursor-not-allowed disabled:border-mg-line disabled:bg-mg-surface-subtle disabled:text-mg-ink-muted",

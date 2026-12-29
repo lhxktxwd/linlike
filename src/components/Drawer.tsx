@@ -118,13 +118,15 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
         {...props}
       >
         <header className="flex h-topbar shrink-0 items-center justify-between gap-3 border-b border-mg-line px-3.5">
-          <div className="flex min-w-0 items-center gap-2">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
             {entityId ? (
-              <span className="truncate font-mono text-mg-xs leading-4 tabular-nums text-mg-ink-muted">
+              <span className="shrink-0 whitespace-nowrap font-mono text-mg-sm leading-[1.5] tabular-nums text-mg-ink-muted">
                 {entityId}
               </span>
             ) : null}
-            {status ? <span className="flex shrink-0 items-center">{status}</span> : null}
+            {status ? (
+              <span className="flex min-w-0 items-center overflow-hidden">{status}</span>
+            ) : null}
             {!entityId && title ? (
               <h2
                 id={titleId}

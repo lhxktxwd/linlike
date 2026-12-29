@@ -92,6 +92,26 @@ function toGridTemplate<T>(columns: DataListColumn<T>[], selectable: boolean): s
   return `${selectable ? "var(--spacing-mg-36) " : ""}${tracks.join(" ")}`;
 }
 
+const MIN_FLEX_COLUMN_WIDTH = 180;
+const ROW_HORIZONTAL_PADDING = 32;
+
+function toMinGridWidth<T>(columns: DataListColumn<T>[], selectable: boolean): number {
+  let fixed = selectable ? 36 : 0;
+  let flexible = 0;
+  for (const column of columns) {
+    if (typeof column.width === "number") {
+      fixed += column.width;
+    } else if (typeof column.width === "string") {
+      const pixels = /^(\d+(?:\.\d+)?)px$/.exec(column.width.trim());
+      if (pixels?.[1]) fixed += Number(pixels[1]);
+      else flexible += 1;
+    } else {
+      flexible += 1;
+    }
+  }
+  return Math.round(fixed + flexible * MIN_FLEX_COLUMN_WIDTH + ROW_HORIZONTAL_PADDING);
+}
+
 export function DataList<T>({
   rows,
   columns,
@@ -125,6 +145,10 @@ export function DataList<T>({
   );
   const gridTemplateColumns = useMemo(
     () => toGridTemplate(columns, selectable),
+    [columns, selectable],
+  );
+  const gridMinWidth = useMemo(
+    () => toMinGridWidth(columns, selectable),
     [columns, selectable],
   );
 
@@ -175,7 +199,7 @@ export function DataList<T>({
         <div
           role="row"
           className="sticky top-0 z-10 grid h-8 shrink-0 items-center border-b border-mg-line bg-mg-surface"
-          style={{ gridTemplateColumns, paddingLeft: 16, paddingRight: 16 }}
+          style={{ gridTemplateColumns, paddingLeft: 16, paddingRight: 16, minWidth: gridMinWidth }}
         >
           {selectable ? (
             <div role="columnheader" className="flex h-full items-center justify-center">
@@ -193,13 +217,13 @@ export function DataList<T>({
               key={column.id}
               role="columnheader"
               className={cn(
-                "flex h-full min-w-0 items-center px-2 text-mg-xs font-medium text-mg-ink-muted",
+                "flex h-full min-w-0 items-center overflow-hidden px-2 text-mg-xs font-medium text-mg-ink-muted",
                 column.align === "right" && "justify-end text-right",
                 column.align === "center" && "justify-center text-center",
                 column.className,
               )}
             >
-              {column.header}
+              <span className="min-w-0 truncate">{column.header}</span>
             </div>
           ))}
         </div>
@@ -233,7 +257,7 @@ export function DataList<T>({
                       ? "bg-mg-shell hover:bg-mg-shell-hover"
                       : "bg-mg-surface hover:bg-mg-surface-subtle",
                 )}
-                style={{ gridTemplateColumns, paddingLeft: 16, paddingRight: 16 }}
+                style={{ gridTemplateColumns, paddingLeft: 16, paddingRight: 16, minWidth: gridMinWidth }}
               >
                 {selectable ? (
                   <div
@@ -253,7 +277,7 @@ export function DataList<T>({
                     key={column.id}
                     role="cell"
                     className={cn(
-                      "flex min-w-0 items-center px-2",
+                      "flex min-w-0 items-center overflow-hidden px-2",
                       column.align === "right" && "justify-end text-right",
                       column.align === "center" && "justify-center text-center",
                       column.className,
