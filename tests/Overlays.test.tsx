@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   Button,
   CommandPod,
+  Select,
   Dialog,
   Drawer,
   Input,
@@ -131,6 +132,31 @@ describe("Dialog", () => {
       expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
     });
     expect(trigger).toHaveFocus();
+  });
+
+  it("keeps anchored floating surfaces above the dialog layer", async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog
+        open
+        onOpenChange={() => undefined}
+        title="Edit workspace"
+      >
+        <Select aria-label="Environment" defaultValue="production">
+          <option value="production">Production</option>
+          <option value="staging">Staging</option>
+        </Select>
+      </Dialog>,
+    );
+
+    await user.click(screen.getByRole("combobox", { name: "Environment" }));
+    const listbox = await screen.findByRole("listbox", { name: "Environment" });
+    const floating = listbox.closest<HTMLElement>(".mg-float");
+    const overlay = screen.getByRole("alertdialog").parentElement;
+
+    expect(floating).not.toBeNull();
+    expect(floating).toHaveStyle({ zIndex: "90" });
+    expect(overlay).toHaveClass("z-[var(--z-mg-dialog)]");
   });
 });
 

@@ -66,6 +66,15 @@ describe("Sidebar", () => {
       "aria-current",
       "page",
     );
+    const scrollContainer = screen
+      .getByRole("button", { name: /Workbench/ })
+      .closest("div.overflow-y-auto");
+    expect(scrollContainer).toHaveClass("overflow-y-auto", "p-[3px]");
+    expect(screen.getByRole("button", { name: /Workbench/ })).toHaveClass(
+      "ring-1",
+      "ring-mg-line",
+      "focus-visible:ring-2",
+    );
     await user.click(screen.getByRole("button", { name: "Deployments" }));
     expect(onSelect).toHaveBeenCalledWith("deployments");
   });

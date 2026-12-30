@@ -225,7 +225,7 @@ export function CommandPod({
       {mounted ? (
         <Portal>
           <div
-            className="mg-overlay fixed inset-0 z-[90]"
+            className="mg-overlay fixed inset-0 z-[var(--z-mg-command)]"
             data-state={state}
             onMouseDown={(event) => {
               if (event.target === event.currentTarget) close();

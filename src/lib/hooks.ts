@@ -9,6 +9,8 @@ import {
   type RefObject,
 } from "react";
 
+const FLOATING_LAYER = 90;
+
 export type Placement =
   | "bottom-start"
   | "bottom-end"
@@ -288,7 +290,7 @@ export function useAnchoredPosition(
     top: 0,
     left: 0,
     visibility: "hidden",
-    zIndex: 70,
+    zIndex: FLOATING_LAYER,
   };
   const styleRef = useRef<CSSProperties>(initialStyle);
   const outOfViewRef = useRef(false);
@@ -402,14 +404,14 @@ export function useAnchoredPosition(
         left,
         width: matchWidth ? anchorRect.width : undefined,
         visibility: "visible",
-        zIndex: 70,
+        zIndex: FLOATING_LAYER,
       };
 
       styleRef.current = nextStyle;
       floating.style.position = "fixed";
       floating.style.top = `${top}px`;
       floating.style.left = `${left}px`;
-      floating.style.zIndex = "70";
+      floating.style.zIndex = String(FLOATING_LAYER);
       floating.style.visibility = "visible";
       if (matchWidth) {
         floating.style.width = `${anchorRect.width}px`;

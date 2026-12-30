@@ -201,7 +201,7 @@ export function ToastProvider({
           role="region"
           aria-label="Notifications"
           className={cn(
-            "pointer-events-none fixed z-[100] flex max-h-screen flex-col gap-2",
+            "pointer-events-none fixed z-[var(--z-mg-toast)] flex max-h-screen flex-col gap-2",
             positionClass,
           )}
         >

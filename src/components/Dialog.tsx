@@ -72,7 +72,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
     <Portal>
       <div
         className={cn(
-          "mg-overlay fixed inset-0 z-[80] flex items-center justify-center bg-mg-overlay p-4",
+          "mg-overlay fixed inset-0 z-[var(--z-mg-dialog)] flex items-center justify-center bg-mg-overlay p-4",
           overlayClassName,
         )}
         data-state={state}

@@ -83,7 +83,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
       {surface === "viewport" ? (
         <div
           className={cn(
-            "mg-overlay fixed inset-0 z-[60] bg-mg-overlay",
+            "mg-overlay fixed inset-0 z-[var(--z-mg-drawer-overlay)] bg-mg-overlay",
             overlayClassName,
           )}
           data-state={state}
@@ -109,7 +109,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
         data-state={state}
         style={{ width: clampedWidth }}
         className={cn(
-          "mg-drawer-panel z-[61] flex max-w-full flex-col border-l border-mg-line-default bg-mg-surface text-mg-ink shadow-mg-drawer focus:outline-none",
+          "mg-drawer-panel z-[var(--z-mg-drawer)] flex max-w-full flex-col border-l border-mg-line-default bg-mg-surface text-mg-ink shadow-mg-drawer focus:outline-none",
           surface === "viewport"
             ? "fixed inset-y-0 right-0"
             : "absolute inset-y-0 right-0 rounded-r-canvas",

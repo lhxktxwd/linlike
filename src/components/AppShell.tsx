@@ -186,7 +186,7 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
           </button>
         ) : null}
       </div>
-      <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
+      <div className="flex min-h-0 flex-col gap-3 overflow-y-auto p-[3px]">
         {groups.map((group, groupIndex) => (
           <div key={group.id ?? `${groupIndex}-${group.label ?? "group"}`}>
             {group.label ? (
